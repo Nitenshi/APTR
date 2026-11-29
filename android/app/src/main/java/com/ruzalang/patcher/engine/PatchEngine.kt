@@ -188,9 +188,9 @@ object PatchEngine {
     const val ANDROID_PACKAGE_ID = "com.Yostar.AzurpromiliaJP"
     const val ANDROID_EXPECTED_VERSION = "1.0.0"
     const val ANDROID_EXPECTED_RES_REV = "3273851"
-    const val VSTRING_STRINGS = 76180
+    const val VSTRING_STRINGS = 76181
     const val STATIC_UI_STRINGS = 3135
-    const val ANDROID_TOTAL_STRINGS = VSTRING_STRINGS + STATIC_UI_STRINGS // 79,315
+    const val ANDROID_TOTAL_STRINGS = VSTRING_STRINGS + STATIC_UI_STRINGS // 79,316
 
     const val REMOTE_FILES_ROOT = "/sdcard/Android/data/com.Yostar.AzurpromiliaJP/files"
     const val REMOTE_RAW_BUNDLE_DIR =
@@ -217,6 +217,7 @@ object PatchEngine {
         "2124FBF99624837DD6C36F0712EDB573ACFDE62DAC304FEF87678E6B91EDE1FF", // v0.9.1 r3219596
         "08DC13585E76D90C11784B3B5F17E5A829FC353FFADE19A744FF9936477EBBBF", // v0.9.2 r3219596
         "358A1F81F987304C8A9BB8E862F26045BFD779B160F7ED4D28CACDBEBE2EC15E", // v0.9.3 r3219596
+        "D7C4AE04E783F8CFA2B0B107909C47156962AF0DD74EEBF49B6FFA09C08D8567", // v0.9.6 r3219596
     )
     val ANDROID_VSTRING_KNOWN_ID_SHAS = setOf(
         "BD9A20B6BE6F9228E12F435F72374386F8C15D270E30B442927401A2EB36A0AF", // v0.8.x r3219596
@@ -224,17 +225,20 @@ object PatchEngine {
         "43DA80F93DACA269313BCBF0B6D14BC3685F25AE479806419DFF848E24AD7150", // v0.9.1 r3219596
         "42B324F18C05D8F4DFEFCA605F82D082526CB54C1F621BE77991CD3F13EE305D", // v0.9.2 r3219596
         "94C10742827E93879306B767055BE1B7D0B9F53DC8AEE18C32D049097EE374A7", // v0.9.3 r3219596
+        "F33894F409FF32A77B05E1FC63248BB062BD7DF9ED4E7F043EBEC3934105D6A2", // v0.9.6 r3219596
     )
     val ANDROID_STATIC_UI_KNOWN_EN_SHAS = setOf(
         "2A4428AE21009DB19621A123B1A2561ED1F83A685B4C9160B94BA74CD50E8DAC", // v0.9.0 r3219596
         "EB18599A3513CDF558F4716E0B70DEA233CAC9076D50BA6EFEB0D7958C87F01B", // v0.9.1 r3219596
         "93A6E529D3773A08D98F40678F540C3D83B927E924295F8D75C24AF1A9CCEA6F", // v0.9.3 r3219596
+        "B4587626188FDE1B839F89FE411308EC9E71937609C5B8F0C34BDB13BAA8376B", // v0.9.6 r3219596
     )
     val ANDROID_STATIC_UI_KNOWN_ID_SHAS = setOf(
         "0017773EB20E5B56D3E02179A9F94A6FBC862B48CFD9FF7CF443CCAE9E6A64B2", // v0.8.x r3219596
         "60F0B86F98FCA84D46AE1AD7531510320812972D5371F80FC358860B660BC308", // v0.9.0 r3219596
         "10939AD972515B9A6DF118AC5D7ADA99BBA7F0C0FBF54FCAE79698987B7EE59B", // v0.9.1 r3219596
         "505D56196E49B08C9B1FC79A40D06BC42655C21EA3BAF1DC48645C2A4C674C2E", // v0.9.3 r3219596
+        "05907CE278D5546221B821FEDC1757BFAC1BE07FBD2BACE8B28EB857B920AEA3", // v0.9.6 r3219596
     )
 
     fun probeVStringFile(file: File, key4096: ByteArray): Int? {
@@ -550,6 +554,7 @@ object PatchEngine {
         var rewritten = 0
         val totalTr = matchedIds.size
         val len4 = ByteArray(4)
+        val slackPools = ArrayList<IntArray>(4) // each: [freeAbs, endAbs]
 
         for ((spanIdx, span) in spans.withIndex()) {
             val (start, end) = span
@@ -594,16 +599,30 @@ object PatchEngine {
             System.arraycopy(packedBytes, 0, buf, spanStartAbs, used)
             if (used < capacity) {
                 buf.fill(0, spanStartAbs + used, spanStartAbs + capacity)
+                slackPools.add(intArrayOf(spanStartAbs + used, spanEndAbs))
             }
             log("  Repacked span #${spanIdx + 1} [#$start..#$end]: $used/$capacity B (free slack ${capacity - used} B)", LogLevel.DIFF)
         }
 
         var skippedInplace = 0
+        var relocatedInplace = 0
         for (id in inplaceIds) {
             val oAbs = CryptoLz4.readI32Le(buf, strSecOff + 20 + id * 4)
             val oLen = CryptoLz4.readI32Le(buf, oAbs)
             val payload = matchedMap[id]!!
             if (payload.size > oLen) {
+                val need = 4 + payload.size
+                val pool = slackPools.firstOrNull { it[1] - it[0] >= need }
+                if (pool != null) {
+                    val dstAbs = pool[0]
+                    CryptoLz4.writeI32Le(buf, dstAbs, payload.size)
+                    System.arraycopy(payload, 0, buf, dstAbs + 4, payload.size)
+                    CryptoLz4.writeI32Le(buf, strSecOff + 20 + id * 4, dstAbs)
+                    pool[0] += need
+                    rewritten++
+                    relocatedInplace++
+                    continue
+                }
                 matchedMap.remove(id)
                 skippedInplace++
                 continue
@@ -614,6 +633,9 @@ object PatchEngine {
                 buf.fill(0, oAbs + 4 + payload.size, oAbs + 4 + oLen)
             }
             rewritten++
+        }
+        if (relocatedInplace > 0) {
+            log("  Relocated $relocatedInplace isolated interned string(s) into repacked span slack.", LogLevel.INFO)
         }
         if (skippedInplace > 0) {
             log("  Skipped $skippedInplace isolated singleton string(s) exceeding in-place byte length.", LogLevel.WARN)

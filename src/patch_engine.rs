@@ -49,16 +49,16 @@ impl FontMode {
     }
 }
 
-pub const VSTRING_STRINGS: usize = 76180;
+pub const VSTRING_STRINGS: usize = 76181;
 pub const STATIC_UI_STRINGS: usize = 3135;
 pub const STATIC_PKG_STRINGS: usize = 113;
 pub const RESOURCES_STRINGS: usize = 358;
-pub const TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS + STATIC_PKG_STRINGS + RESOURCES_STRINGS; // 79,786
-pub const ANDROID_TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS; // 79,315 (writable external .res bundles; zero APK re-signing)
+pub const TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS + STATIC_PKG_STRINGS + RESOURCES_STRINGS; // 79,787
+pub const ANDROID_TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS; // 79,316 (writable external .res bundles; zero APK re-signing)
 
 // Verified client build metadata for version sync checks
 pub const EXPECTED_CLIENT_VERSION: &str = "1.0.2";
-pub const EXPECTED_RES_REVISION: &str = "3273853";
+pub const EXPECTED_RES_REVISION: &str = "3283940";
 pub const EXPECTED_BUILD_GUID: &str = "6310abcfe75841bcac713c29234fe986";
 
 // Verified Android client metadata (r3273851 / r3219596+, v1.0.0 — universal hotfix-proof engine)
@@ -68,7 +68,11 @@ pub const ANDROID_EXPECTED_RES_REV: &str = "3273851";
 
 // Constant Unity CAB directory name for ast_staticTextKeyConfig across PC & Android builds
 pub const STATIC_UI_CAB_NAME: &str = "CAB-d373fa6fedc5b221683a433ac01d8eb0";
-pub const KNOWN_PC_STATIC_UI_NAMES: &[&str] = &["h3y7ujukwn9qbhoqhzkkg.r", "yr49bxop0f3reujfsmyfca.r"];
+pub const KNOWN_PC_STATIC_UI_NAMES: &[&str] = &[
+    "l6id5lhgpsnucovamff5a.r",
+    "h3y7ujukwn9qbhoqhzkkg.r",
+    "yr49bxop0f3reujfsmyfca.r",
+];
 pub const KNOWN_ANDROID_STATIC_UI_NAMES: &[&str] = &["nibdvaxcnfh3en5bnvhtw.r"];
 
 pub const RAW_BUNDLE_REL_DIR: &str = r"AzurPromiliaJP_Data\.res\raw_base_package\BundleFiles";
@@ -87,12 +91,15 @@ const PC_FONT_DEF_A00_REL: &str = r"AzurPromiliaJP_Data\StreamingAssets\.res\def
 const JP_SDF_A00_CAB: &str = "CAB-85b17a1d6be0078245e2c5a5522a9a8c";
 const JP_SDF_B00_CAB: &str = "CAB-90bbe303cefb1750e1bd4584679caf08";
 
-// Known Original JP SHA-256 hashes (r3219598 & r3273853 PC + r3219596 Android)
+// Known Original JP SHA-256 hashes (r3219598 / r3273853 / r3283940 PC + r3219596 Android)
 pub const VSTRING_ORIG_SHAS: &[&str] = &[
     "99B8129D49586D26745630A76423609123DDCB1A7AAD3E0A971886B13336A878", // PC r3219598
+    "60E09FA31AC7E43E2A74CB7E722CF19B3331A188817125A086A57A17A34987EE", // PC r3273853 / r3283940
 ];
 pub const STATIC_UI_ORIG_SHAS: &[&str] = &[
     "701F04842F5156DA177BD4946A1CF9B7C055F2A614003C2C13C8567FA14E0FC3", // PC r3219598
+    "9771462BACB96C7EE544FE53D0D2A4E56E3576B1336D2A2EC6653BFEF1A6A138", // PC r3273853
+    "EAD4A6131CC60ADDA486B413B487BDB1EEA9FB95FA466BFF4D364F9ACD236AB5", // PC r3283940
 ];
 pub const ANDROID_VSTRING_ORIG_SHAS: &[&str] = &[
     "C6BA69F2403102A9D4DBF2B3AB079ABBE7DE25896ABDB3969DD5B7988A2DB013", // Android r3219596
@@ -111,6 +118,8 @@ pub const VSTRING_KNOWN_EN_SHAS: &[&str] = &[
     "2C9AB1152E21BFDC05B8C218EC8F81B4947B31CDE99DE67948D51A94B5899D40", // v0.9.2 PC r3273853
     "FBA603AC823E1E197DA2FD57FCBC98D9FF0E1609866D2497A0AB4AEAB2B7E5BD", // v0.9.3 PC r3219598
     "3368C307936EA0C3E198FA1C9D094D4CFC021D580C59EF622B90AD08FB8DC73F", // v0.9.3 PC r3273853
+    "EF5DCA780D713960670BF68291222E1A604310989EB5BB7E18B542E2C73883B6", // v0.9.6 PC r3219598
+    "286CD48EB88CC50E342E2A33E3087827CDAC6F59ACE72599E53845F041B970D0", // v0.9.6 PC r3273853 / r3283940
 ];
 pub const VSTRING_KNOWN_ID_SHAS: &[&str] = &[
     "ED57A17D9C884CE436C81533D1A772C30AEE3FBCD85093C694B6973097BB904F", // v0.9.0 PC r3219598
@@ -121,6 +130,8 @@ pub const VSTRING_KNOWN_ID_SHAS: &[&str] = &[
     "33A485100DC66FC37DAF9181E2EF6D7E7DCE83C564F5D23DC0B12BB6AEC4FAE8", // v0.9.2 PC r3273853
     "E28CCF0CB20B838D4B44B9F04BDDD93C4321FA1D68FDA65949480F482083A1D2", // v0.9.3 PC r3219598
     "207AE0CA54FF4017FAB2C3818069FA1353F36FF8978A9892800A62986EBF800C", // v0.9.3 PC r3273853
+    "345BE749BE79B9081290E797ECEF6360BBD48F9C388EA6139A17EED6BC0A674E", // v0.9.6 PC r3219598
+    "29B3DE8301281F4955EB2A8FBDF1ECC56E954D93C1E7B07D3F636972C55664DE", // v0.9.6 PC r3273853 / r3283940
 ];
 pub const STATIC_UI_KNOWN_EN_SHAS: &[&str] = &[
     "8679E44FF0EA0493F464201DD26AC9D4185935CB3A98F99649559066C492BFDA", // v0.9.0 PC r3219598
@@ -129,6 +140,9 @@ pub const STATIC_UI_KNOWN_EN_SHAS: &[&str] = &[
     "7900C693A5C922A52B376AB3B62D03DA18E5C03E446B812D1D49CE3DA3FD6683", // v0.9.1 PC r3273853
     "3FDA5137DBBDFF1F3B706C320ECB1C28A8036E466E233D10B83FF4846F0FA5BF", // v0.9.3 PC r3219598
     "32E114D65E87D9B9B41E60566E191DC2B8C1AB534421B54CEB0684E0F257C576", // v0.9.3 PC r3273853
+    "5510088DF54DE51025BF4CB8AC2964484546A272FD7216B948A4850499DA0708", // v0.9.6 PC r3219598
+    "C78B1254D7F1765B344E5AF1D20EA309964CA92637F2B514A81FB53A4F4F5C30", // v0.9.6 PC r3273853
+    "A2B280012B2B9D75E24332BD07116ECFECAF78A2DA3CD5D285C597BE9E27D927", // v0.9.6 PC r3283940
 ];
 pub const STATIC_UI_KNOWN_ID_SHAS: &[&str] = &[
     "E1E6E9A015DCC4E70994D81E8F2FE3ED8437805F58F61455A470991FADC05772", // v0.8.x PC r3219598
@@ -138,6 +152,9 @@ pub const STATIC_UI_KNOWN_ID_SHAS: &[&str] = &[
     "DE9E6053428625B8CC78E4C126EB8BDDB41A4B5E5D895FD7FE14C5A37CE59336", // v0.9.1 PC r3273853
     "B72C958952825CD1429AF61A18976EBD996E6084DEE6CC6059F68EED4A860B8B", // v0.9.3 PC r3219598
     "9F609EA2D2EAF5E4FA23CA6DBA09FE6E98A6213B3D0FB46D20CAD7C39E46C9B5", // v0.9.3 PC r3273853
+    "A1B5C9F6D960590720C90DECB9BF92778AEFFB0660C11BCBEA5DE4AF105DE809", // v0.9.6 PC r3219598
+    "F4F36748DD9522EFA2A08F34871B472A92690F6EE676929BCF59021CD0428C51", // v0.9.6 PC r3273853
+    "B96BCCBCC7ED583EFECD463814B36D646DF19EFF79D93A070040B10664E3B988", // v0.9.6 PC r3283940
 ];
 pub const ANDROID_VSTRING_KNOWN_EN_SHAS: &[&str] = &[
     "0739151C287863A4CD45150CC85DE3DDFDD3A7587FB159437F3F5FEED513A4E5", // v0.8.x Android r3219596
@@ -145,6 +162,7 @@ pub const ANDROID_VSTRING_KNOWN_EN_SHAS: &[&str] = &[
     "2124FBF99624837DD6C36F0712EDB573ACFDE62DAC304FEF87678E6B91EDE1FF", // v0.9.1 Android r3219596
     "08DC13585E76D90C11784B3B5F17E5A829FC353FFADE19A744FF9936477EBBBF", // v0.9.2 Android r3219596
     "358A1F81F987304C8A9BB8E862F26045BFD779B160F7ED4D28CACDBEBE2EC15E", // v0.9.3 Android r3219596
+    "D7C4AE04E783F8CFA2B0B107909C47156962AF0DD74EEBF49B6FFA09C08D8567", // v0.9.6 Android r3219596
 ];
 pub const ANDROID_VSTRING_KNOWN_ID_SHAS: &[&str] = &[
     "BD9A20B6BE6F9228E12F435F72374386F8C15D270E30B442927401A2EB36A0AF", // v0.8.x Android r3219596
@@ -152,17 +170,20 @@ pub const ANDROID_VSTRING_KNOWN_ID_SHAS: &[&str] = &[
     "43DA80F93DACA269313BCBF0B6D14BC3685F25AE479806419DFF848E24AD7150", // v0.9.1 Android r3219596
     "42B324F18C05D8F4DFEFCA605F82D082526CB54C1F621BE77991CD3F13EE305D", // v0.9.2 Android r3219596
     "94C10742827E93879306B767055BE1B7D0B9F53DC8AEE18C32D049097EE374A7", // v0.9.3 Android r3219596
+    "F33894F409FF32A77B05E1FC63248BB062BD7DF9ED4E7F043EBEC3934105D6A2", // v0.9.6 Android r3219596
 ];
 pub const ANDROID_STATIC_UI_KNOWN_EN_SHAS: &[&str] = &[
     "2A4428AE21009DB19621A123B1A2561ED1F83A685B4C9160B94BA74CD50E8DAC", // v0.9.0 Android r3219596
     "EB18599A3513CDF558F4716E0B70DEA233CAC9076D50BA6EFEB0D7958C87F01B", // v0.9.1 Android r3219596
     "93A6E529D3773A08D98F40678F540C3D83B927E924295F8D75C24AF1A9CCEA6F", // v0.9.3 Android r3219596
+    "B4587626188FDE1B839F89FE411308EC9E71937609C5B8F0C34BDB13BAA8376B", // v0.9.6 Android r3219596
 ];
 pub const ANDROID_STATIC_UI_KNOWN_ID_SHAS: &[&str] = &[
     "0017773EB20E5B56D3E02179A9F94A6FBC862B48CFD9FF7CF443CCAE9E6A64B2", // v0.8.x Android r3219596
     "60F0B86F98FCA84D46AE1AD7531510320812972D5371F80FC358860B660BC308", // v0.9.0 Android r3219596
     "10939AD972515B9A6DF118AC5D7ADA99BBA7F0C0FBF54FCAE79698987B7EE59B", // v0.9.1 Android r3219596
     "505D56196E49B08C9B1FC79A40D06BC42655C21EA3BAF1DC48645C2A4C674C2E", // v0.9.3 Android r3219596
+    "05907CE278D5546221B821FEDC1757BFAC1BE07FBD2BACE8B28EB857B920AEA3", // v0.9.6 Android r3219596
 ];
 
 pub const STATIC_PKG_ORIG_SHA: &str = "C7C80B98B263F161583A2AB52A5B7039636ACBABCAC8C365F9F37224D11BC4B3";
@@ -919,6 +940,96 @@ pub fn find_static_ui_subbundle_in_bytes(buf: &[u8]) -> Option<(usize, usize)> {
     None
 }
 
+pub fn is_static_ui_subbundle_jp(buf: &[u8], sub_offset: usize) -> bool {
+    let Ok(bundle) = UnityCnBundle::parse(buf, sub_offset) else {
+        return true;
+    };
+    let Ok(sf) = bundle.read_all() else {
+        return true;
+    };
+    let s = String::from_utf8_lossy(&sf);
+    let mut cjk = 0usize;
+    for ch in s.chars() {
+        if ('\u{3040}'..='\u{30ff}').contains(&ch) || ('\u{4e00}'..='\u{9fff}').contains(&ch) {
+            cjk += 1;
+            if cjk >= 500 {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+fn repair_delta_carried_static_ui_backup<L>(
+    bak_dir: &Path,
+    bak_path: &Path,
+    disc: &DiscoveredStaticUi,
+    prev_state: &BundlePatchState,
+    log: &mut L,
+) -> Result<Option<String>, String>
+where
+    L: FnMut(&str, LogLevel),
+{
+    if !bak_path.is_file() {
+        return Ok(None);
+    }
+    let mut bak_buf = fs::read(bak_path).map_err(|e| format!("Read Static UI backup failed: {}", e))?;
+    if is_static_ui_subbundle_jp(&bak_buf, disc.sub_offset) {
+        return Ok(None);
+    }
+    // Delta-updater carried over an already-patched Static UI sub-bundle into a new container!
+    // Recover the clean original JP sub-bundle from an earlier .r.original backup in _ENPatchBackup.
+    let mut cands: Vec<PathBuf> = Vec::new();
+    if !prev_state.file_name.is_empty() && prev_state.file_name != disc.file_name {
+        cands.push(bak_dir.join(format!("{}.original", prev_state.file_name)));
+    }
+    for &known in KNOWN_PC_STATIC_UI_NAMES {
+        if known != disc.file_name {
+            cands.push(bak_dir.join(format!("{}.original", known)));
+        }
+    }
+    if let Ok(rd) = fs::read_dir(bak_dir) {
+        for ent in rd.flatten() {
+            let p = ent.path();
+            if p.is_file() && p != bak_path {
+                let n = ent.file_name().to_string_lossy().to_string();
+                if n.ends_with(".r.original") && !cands.contains(&p) {
+                    cands.push(p);
+                }
+            }
+        }
+    }
+    for cand in cands {
+        if !cand.is_file() {
+            continue;
+        }
+        let Ok(cbuf) = fs::read(&cand) else { continue };
+        let Some((c_off, c_sz)) = find_static_ui_subbundle_in_bytes(&cbuf) else { continue };
+        if c_sz != disc.sub_size || !is_static_ui_subbundle_jp(&cbuf, c_off) {
+            continue;
+        }
+        if disc.sub_offset + disc.sub_size > bak_buf.len() || c_off + c_sz > cbuf.len() {
+            continue;
+        }
+        bak_buf[disc.sub_offset..disc.sub_offset + disc.sub_size]
+            .copy_from_slice(&cbuf[c_off..c_off + c_sz]);
+        let tmp = bak_dir.join(format!("{}.repair.tmp", disc.file_name));
+        fs::write(&tmp, &bak_buf).map_err(|e| format!("Write repaired Static UI backup failed: {}", e))?;
+        fs::rename(&tmp, bak_path).map_err(|e| format!("Replace repaired Static UI backup failed: {}", e))?;
+        let new_orig_sha = sha256_bytes(&bak_buf);
+        log(
+            &format!(
+                "  Delta-update safeguard: restored genuine JP Static UI sub-bundle into {}.original from {} (Rollback JP preserved).",
+                disc.file_name,
+                cand.file_name().unwrap_or_default().to_string_lossy()
+            ),
+            LogLevel::Ok,
+        );
+        return Ok(Some(new_orig_sha));
+    }
+    Ok(None)
+}
+
 pub fn discover_pc_static_ui(game_dir: &Path, cached_name: Option<&str>) -> Option<DiscoveredStaticUi> {
     let dir = game_dir.join(DEFAULT_BUNDLE_REL_DIR);
     if !dir.is_dir() {
@@ -1138,7 +1249,7 @@ where
             let bak = bak_dir.join(&bak_name);
             let has_backup = bak.is_file();
             let sha = sha256_file(&ui.full_path).unwrap_or_default();
-            let state = classify_bundle_state(
+            let mut state = classify_bundle_state(
                 &ui.file_name,
                 &sha,
                 &bak,
@@ -1148,6 +1259,17 @@ where
                 STATIC_UI_KNOWN_ID_SHAS,
                 true,
             );
+            if state == "original" {
+                if let Ok(ui_buf) = fs::read(&ui.full_path) {
+                    if !is_static_ui_subbundle_jp(&ui_buf, ui.sub_offset) {
+                        state = if state_file.static_ui.lang.starts_with("patched_") {
+                            state_file.static_ui.lang.clone()
+                        } else {
+                            "modified".into()
+                        };
+                    }
+                }
+            }
             let lvl = if state.starts_with("patched_") { LogLevel::Ok } else { LogLevel::Info };
             let state_lbl = match state.as_str() {
                 "patched_en" => "ENGLISH",
@@ -1815,6 +1937,7 @@ where
     let mut new_str_buf = str_buf.clone();
     let total_tr = matched_ids.len();
     let mut rewritten = 0usize;
+    let mut slack_pools: Vec<(usize, usize)> = Vec::new();
 
     for (span_idx, (start, end)) in spans.iter().copied().enumerate() {
         let span_start_abs = read_u32_le(&str_buf, 20 + start * 4) as usize;
@@ -1871,6 +1994,7 @@ where
         new_str_buf[dst_off..dst_off + used].copy_from_slice(&packed);
         if used < capacity {
             new_str_buf[dst_off + used..dst_off + capacity].fill(0);
+            slack_pools.push((span_start_abs + used, span_end_abs));
         }
         log(
             &format!(
@@ -1887,13 +2011,28 @@ where
     }
 
     let mut skipped_inplace = 0usize;
+    let mut relocated_inplace = 0usize;
     for id in inplace_ids {
         let o_abs = read_u32_le(&str_buf, 20 + id * 4) as usize;
         let o_rel = o_abs - str_sec_off;
         let o_len = read_i32_le(&str_buf, o_rel) as usize;
         let payload = &matched_map[&id];
         if payload.len() > o_len {
-            // Gracefully skip isolated singleton that doesn't fit in-place (future hotfix safety)
+            // Relocate isolated singleton (e.g. interned CN/JP string like 853401 "元素" -> "Elemental")
+            // into free zero-padded tail slack from a repacked span!
+            let need = 4 + payload.len();
+            if let Some(pool) = slack_pools.iter_mut().find(|(s_abs, e_abs)| *e_abs - *s_abs >= need) {
+                let dst_abs = pool.0;
+                let dst_rel = dst_abs - str_sec_off;
+                write_i32_le(&mut new_str_buf, dst_rel, payload.len() as i32);
+                new_str_buf[dst_rel + 4..dst_rel + 4 + payload.len()].copy_from_slice(payload);
+                write_u32_le(&mut new_str_buf, 20 + id * 4, dst_abs as u32);
+                pool.0 += need;
+                rewritten += 1;
+                relocated_inplace += 1;
+                continue;
+            }
+            // Gracefully skip if no slack space is available
             matched_map.remove(&id);
             skipped_inplace += 1;
             continue;
@@ -1904,6 +2043,12 @@ where
             new_str_buf[o_rel + 4 + payload.len()..o_rel + 4 + o_len].fill(0);
         }
         rewritten += 1;
+    }
+    if relocated_inplace > 0 {
+        log(
+            &format!("  Relocated {} isolated interned string(s) into repacked span slack.", relocated_inplace),
+            LogLevel::Info,
+        );
     }
     if skipped_inplace > 0 {
         log(
@@ -2264,7 +2409,7 @@ where
     let target = &disc.full_path;
     let bak = bak_dir.join(format!("{}.original", disc.file_name));
 
-    let orig_sha = ensure_backup_v2(
+    let mut orig_sha = ensure_backup_v2(
         target,
         &bak,
         &disc.file_name,
@@ -2273,6 +2418,11 @@ where
         STATIC_UI_KNOWN_ID_SHAS,
         log,
     )?;
+    if let Some(repaired_sha) =
+        repair_delta_carried_static_ui_backup(bak_dir, &bak, &disc, &state_file.static_ui, log)?
+    {
+        orig_sha = repaired_sha;
+    }
     if check_no_backup_switch_guard_v2(
         target,
         &bak,
@@ -4274,7 +4424,7 @@ mod tests {
                 let (ui_out, ui_cnt) = patch_static_ui_bytes(&ui_orig, ui_off, lang, None, &mut noop_log, &mut noop_prog).unwrap();
                 assert_eq!(vs_out.len(), vs_orig.len());
                 assert_eq!(ui_out.len(), ui_orig.len());
-                assert_eq!(vs_cnt, 74055);
+                assert_eq!(vs_cnt, 74056);
                 assert_eq!(ui_cnt, 3135);
                 println!("PC_r3219598_{}_VSTRING={} (cnt={})", lang.short_code(), sha256_bytes(&vs_out), vs_cnt);
                 println!("PC_r3219598_{}_STATIC_UI={} (cnt={})", lang.short_code(), sha256_bytes(&ui_out), ui_cnt);
@@ -4291,15 +4441,34 @@ mod tests {
             let (ui_off, ui_sz) = find_static_ui_subbundle_in_bytes(&ui_orig).expect("find r3273853 Static UI");
             assert_eq!(ui_off, 420062);
             assert_eq!(ui_sz, 83081);
+            assert!(is_static_ui_subbundle_jp(&ui_orig, ui_off));
             for lang in [PatchLang::En, PatchLang::Id] {
                 let (vs_out, vs_cnt) = patch_vstring_universal_bytes(&vs_orig, lang, None, true, &mut noop_log, &mut noop_prog).unwrap();
                 let (ui_out, ui_cnt) = patch_static_ui_bytes(&ui_orig, ui_off, lang, None, &mut noop_log, &mut noop_prog).unwrap();
                 assert_eq!(vs_out.len(), vs_orig.len());
                 assert_eq!(ui_out.len(), ui_orig.len());
-                assert_eq!(vs_cnt, 76180);
+                assert_eq!(vs_cnt, 76181);
                 assert_eq!(ui_cnt, 3135);
+                assert!(!is_static_ui_subbundle_jp(&ui_out, ui_off));
                 println!("PC_r3273853_{}_VSTRING={} (cnt={})", lang.short_code(), sha256_bytes(&vs_out), vs_cnt);
                 println!("PC_r3273853_{}_STATIC_UI={} (cnt={})", lang.short_code(), sha256_bytes(&ui_out), ui_cnt);
+            }
+        }
+
+        // 2b. PC r3283940 hotfix Static UI in ../backups/r3283940/
+        let pc_ui_3283 = Path::new("../backups/r3283940/l6id5lhgpsnucovamff5a.r.original");
+        if pc_ui_3283.is_file() {
+            let ui_orig = fs::read(pc_ui_3283).unwrap();
+            let (ui_off, ui_sz) = find_static_ui_subbundle_in_bytes(&ui_orig).expect("find r3283940 Static UI");
+            assert_eq!(ui_off, 420062);
+            assert_eq!(ui_sz, 83081);
+            assert!(is_static_ui_subbundle_jp(&ui_orig, ui_off));
+            for lang in [PatchLang::En, PatchLang::Id] {
+                let (ui_out, ui_cnt) = patch_static_ui_bytes(&ui_orig, ui_off, lang, None, &mut noop_log, &mut noop_prog).unwrap();
+                assert_eq!(ui_out.len(), ui_orig.len());
+                assert_eq!(ui_cnt, 3135);
+                assert!(!is_static_ui_subbundle_jp(&ui_out, ui_off));
+                println!("PC_r3283940_{}_STATIC_UI={} (cnt={})", lang.short_code(), sha256_bytes(&ui_out), ui_cnt);
             }
         }
 
@@ -4319,7 +4488,7 @@ mod tests {
                     let (ui_out, ui_cnt) = patch_static_ui_bytes(&ui_orig, ui_off, lang, None, &mut noop_log, &mut noop_prog).unwrap();
                     assert_eq!(vs_out.len(), vs_orig.len());
                     assert_eq!(ui_out.len(), ui_orig.len());
-                    assert_eq!(vs_cnt, 74058);
+                    assert_eq!(vs_cnt, 74059);
                     assert_eq!(ui_cnt, 3135);
                     println!("ANDROID_r3219596_{}_VSTRING={} (cnt={})", lang.short_code(), sha256_bytes(&vs_out), vs_cnt);
                     println!("ANDROID_r3219596_{}_STATIC_UI={} (cnt={})", lang.short_code(), sha256_bytes(&ui_out), ui_cnt);
@@ -4381,7 +4550,7 @@ mod tests {
                 let (ui_out, ui_cnt) = patch_static_ui_bytes(&ui_orig, ui_off, PatchLang::En, Some(&es_pack), &mut noop_log, &mut noop_prog).unwrap();
                 assert_eq!(vs_out.len(), vs_orig.len());
                 assert_eq!(ui_out.len(), ui_orig.len());
-                assert_eq!(vs_cnt, 74058);
+                assert_eq!(vs_cnt, 74059);
                 assert_eq!(ui_cnt, 3135);
                 assert_ne!(sha256_bytes(&vs_out), sha256_bytes(&vs_en));
                 assert_ne!(sha256_bytes(&ui_out), sha256_bytes(&ui_en));

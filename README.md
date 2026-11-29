@@ -1,4 +1,4 @@
-# Ruza-Lang (`v0.9.5`)
+# Ruza-Lang (`v0.9.6`)
 
 🌐 **Language:** **English** | [Bahasa Indonesia (`README_ID.md`)](README_ID.md)
 
@@ -16,9 +16,14 @@ An educational localization & asset-repacking suite demonstrating exact-size str
 
 ---
 
-## What's New in `v0.9.5`
+## What's New in `v0.9.6`
 
-- **Dedicated Android `Shizuku` Menu & Live Status (`RuzaLangPatcher.apk`):** Added a direct **`Shizuku`** tab in the Android navigation bar with a live status dot (Green = Connected, Amber = Needs Permission / Blocked, Red = Stopped / Not Installed), 1-tap **Open Shizuku** & **Authorize** controls, a built-in FAQ explaining Shizuku is only needed while patching, and automatic live status refresh when switching back from the Shizuku app.
+- **Major `EN` & `ID` Terminology Standardization (`1,200+` Strings Cleaned):**
+  - **Character Tabs & Core Progression (`EN` & `ID`):** Unified **`Star Blessing`** (replacing `Starblessing`, `Astral Blessing`, `Star Celebration`, `Star Benediction`, `Star-Zhu`, `Perayaan Bintang`, and misattributed `Starborn`/`Star Resonance` entries), **`Equipment`** (changing noun tab `Equip` → `Equipment` while preserving action verb `Equip`, and unifying all `Gear`/`Perlengkapan`/`Peralatan` noun entries + `Equipment Sync`), and **`Attunement`** (unifying `Tuning`, `Resonance`, `Penyelarasan`, `Penyetelan`, and fixing an Arabic typo + dropped unlock lines).
+  - **Mounts vs. Vehicles Split (`EN` & `ID`):** Fixed the duplicate `Mounts | Mounts` wheel tabs by cleanly separating living Kibo **`Mounts`** (`Tunggangan`) from hoverboards/rides **`Vehicles`** (`Kendaraan`) across tabs, wheels, tooltips, and prompts.
+  - **Farm Professions & Untranslated `元素` Fix (`EN` & `ID`):** Unified **`Profession`** (`Profesi`) and all 9 farm professions (**`Kindling`**, **`Crafting`**, **`Logging`**, **`Elemental`**, **`Farming`**, **`Watering`**, **`Mining`**, **`Caretaking`**, **`Forging`**), and added the missing interned **`元素`** (`Elemental` / `Elemen`) string via a new **VStringPool Slack Allocator** (raising universal coverage to **`76,181` VStringPool strings** / **`79,787` PC** / **`79,316` Android**).
+- **Hotfix `r3283940` Sync & Delta-Update Backup Safeguard (`PC`):** Synced expected resource revision to **`r3283940`** (`l6id5lhgpsnucovamff5a.r`) and added automatic recovery of the genuine original JP `Static UI` sub-bundle when the client's delta updater carries over a previously patched sub-bundle into a new container — keeping **Rollback JP** 100% intact across hotfixes.
+- **Dedicated Android `Shizuku` Menu & Live Status (`v0.9.5` · `RuzaLangPatcher.apk`):** Added a direct **`Shizuku`** tab in the Android navigation bar with a live status dot (Green = Connected, Amber = Needs Permission / Blocked, Red = Stopped / Not Installed), 1-tap **Open Shizuku** & **Authorize** controls, a built-in FAQ explaining Shizuku is only needed while patching, and automatic live status refresh when switching back from the Shizuku app.
 - **Compact Font `?` Info Tooltip & Security CI Suite (`v0.9.4`):** Added a `?` help icon next to `Compact font (PC Only)` with a plain-language tooltip (`EN` & `ID`), plus **GitHub CodeQL**, **Dependabot**, **OpenSSF Scorecard**, automated **ClamAV** release scans, direct **VirusTotal** links, [`SECURITY.md`](SECURITY.md), and `node tools/verify-resources.mjs`.
 - **Raw `<size=...%>` Tag Hotfix (`EN` & `ID` · `v0.9.3`):** Removed all `167` injected percentage `<size=NN%>` tags across `Static UI` and `VStringPool` (`EN` & `ID`) that rendered literally on non-RichText controls (such as the Gacha `10x Observe` / `10x Observasi` buttons), and fixed a duplicated Indonesian label (`Pemeliharaan`).
 - **Optional Compact PC UI Font (`Compact font (PC Only)` · `v0.9.2`):** Toggleable checkbox directly above **Install Patch** on Home. Swaps Latin UI glyphs across all active PC font packages to **Barlow Semi Condensed** (~15% narrower for tighter English/Indonesian UI fit) while keeping all original CJK glyphs intact (zero `□□□` missing boxes), exact `0 B` file size delta, automatic original backups, and automatic restore when unchecked or on **Rollback JP**.
@@ -72,12 +77,12 @@ An educational localization & asset-repacking suite demonstrating exact-size str
 ## Features / Fitur
 
 - **Bilingual Switch (`EN` / `ID`):** Toggle between **English** and **Bahasa Indonesia** directly inside the GUI (Windows & Android) — switches both the app interface and the target localization pack.
-- **PC 4-Store Localization Pipeline (`79,786` strings):**
-  - `VStringPool` — `76,180` strings (dialogue, quests, skills, items, settings — hotfix-proof content-hash matched)
+- **PC 4-Store Localization Pipeline (`79,787` strings):**
+  - `VStringPool` — `76,181` strings (dialogue, quests, skills, items, settings — hotfix-proof content-hash matched)
   - `Static UI KeyConfig` — `3,135` strings (prefab labels, buttons, headers, notices — dynamically discovered)
   - `StaticPackage CSV` — `113` strings (startup & updater messages)
   - `resources.assets` — `358` strings (fallback startup & SDK UI)
-- **Android 2-Bundle Pipeline (`79,315` strings · `99.4%` coverage):** `VStringPool` (`76,180`) + `Static UI KeyConfig` (`3,135`) + Android Cached News (`EN` / `ID`) — zero root, zero APK re-signing, and automatic hotfix sync.
+- **Android 2-Bundle Pipeline (`79,316` strings · `99.4%` coverage):** `VStringPool` (`76,181`) + `Static UI KeyConfig` (`3,135`) + Android Cached News (`EN` / `ID`) — zero root, zero APK re-signing, and automatic hotfix sync.
 - **Dedicated Translate News (`EN` / `ID`) Button:** Translates cached in-game announcement HTML pages (`16` pages in `HTTPCache` + `Library v3`) with automatic backup restore on Rollback.
 - **Process Guard:** Checks whether target client/launcher processes are running (PC & Android) and blocks patching, news translation, or rollback until closed.
 - **One-Click Rollback:** Saves verified original backups automatically before patching and restores exact original SHA-256 hashes anytime.

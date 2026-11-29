@@ -264,6 +264,10 @@ fn winhttp_get_string(url: &str, extra_headers: &str) -> Result<String, String> 
 }
 
 pub fn check_for_update() -> Result<UpdateInfo, String> {
+    // azur-promilia-tr: otomatik güncelleme kapalı (upstream exe ile değiştirmesin).
+    if true {
+        return Err("Otomatik güncelleme bu sürümde kapalı.".into());
+    }
     let body = winhttp_get_string(
         LATEST_RELEASE_API,
         "Accept: application/vnd.github+json\r\nX-GitHub-Api-Version: 2022-11-28\r\n",

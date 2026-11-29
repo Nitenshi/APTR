@@ -698,7 +698,17 @@ fn main() {
                                     return;
                                 }
                             },
-                            None => None,
+                            None => match patch_engine::load_builtin_tr_pack() {
+                                Ok(pk) => {
+                                    push_log(&p, LogLevel::Info, "Gömülü Türkçe paket yüklendi.");
+                                    Some(pk)
+                                }
+                                Err(e) => {
+                                    push_log(&p, LogLevel::Error, &format!("Gömülü TR paketi yüklenemedi: {}", e));
+                                    push_event(&p, json!({ "type": "alert", "title": "TR Paket Hatası", "body": e }));
+                                    return;
+                                }
+                            },
                         };
                         push_event(&p, json!({ "type": "busy", "value": true }));
                         match patch_engine::apply_patch(

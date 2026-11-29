@@ -1,3 +1,16 @@
+# azur-promilia-tr
+
+Azur Promilia (JP, PC) için kişisel kullanım amaçlı Türkçe yama aracı.
+
+- Temel: [Ruza-Lang](https://github.com/notnedar/ruza-lang) (MIT lisansı, telif: Ruza-Lang Contributors). Orijinal lisans `LICENSE` dosyasında korunmuştur.
+- Türkçe çeviri metinleri: DanteTips'in Türkçe paketinden alınmıştır (`resources/tr_pack.json.gz`).
+- Bu çatalda yapılan değişiklikler: Türkçe paket exe'ye gömülü ve varsayılan; otomatik güncelleme kapalı; derleme `.github/workflows/build.yml` ile GitHub Actions üzerinde.
+- Upstream değişikliklerini almak için: `git fetch upstream && git merge upstream/main`
+
+Oyun ve launcher kapalıyken kullanın. Online bir oyunda dosya değiştirmek hesap riski taşır.
+
+---
+
 # Ruza-Lang (`v0.9.6`)
 
 🌐 **Language:** **English** | [Bahasa Indonesia (`README_ID.md`)](README_ID.md)

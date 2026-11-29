@@ -4640,3 +4640,13 @@ mod tests {
         println!("BARLOW_STARTUP_OK sh0_sw={} res_red={}", sw_sh0, red_res);
     }
 }
+
+// ---- azur-promilia-tr: gömülü Türkçe paket ----
+pub const EMBED_TR_PACK_GZ: &[u8] = include_bytes!("../resources/tr_pack.json.gz");
+
+/// Exe içine gömülü Türkçe dil paketini yükler (özel paket seçilmemişse varsayılan).
+pub fn load_builtin_tr_pack() -> Result<CustomPack, String> {
+    let raw = crate::crypto_lz4::gunzip(EMBED_TR_PACK_GZ)?;
+    let text = String::from_utf8(raw).map_err(|e| format!("Gömülü TR paketi UTF-8 değil: {}", e))?;
+    parse_custom_pack_str(&text, "<gömülü>", "tr_pack.json")
+}

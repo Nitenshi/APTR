@@ -69,8 +69,7 @@ Suite lokalisasi & asset-repacking edukasional dengan ukuran byte identik (**Bah
 | :---: | :---: |
 | ![Menu Karakter — Font Bawaan](docs/sample-ingame-character.jpg) | ![Menu Karakter — Compact Font](docs/sample-ingame-character-barlow.jpg) |
 | ![Menu Pengaturan — Font Bawaan](docs/sample-ingame-en.jpg) | ![Menu Pengaturan — Compact Font](docs/sample-ingame-settings-barlow.jpg) |
-
-![Catatan Perjalanan Bintang](docs/sample-ingame-journey.jpg)
+| ![Catatan Perjalanan Bintang — Font Bawaan](docs/sample-ingame-journey.jpg) | ![Catatan Perjalanan Bintang — Compact Font](docs/sample-ingame-journey-barlow.jpg) |
 
 ---
 

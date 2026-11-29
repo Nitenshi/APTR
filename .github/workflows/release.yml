@@ -229,11 +229,13 @@ jobs:
           | :---: | :---: |
           | ![Character Screen — Original](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-character.jpg) | ![Character Screen — Compact](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-character-barlow.jpg) |
           | ![Settings Menu — Original](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-en.jpg) | ![Settings Menu — Compact](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-settings-barlow.jpg) |
-
-          ![Star Journey Record](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-journey.jpg)
+          | ![Star Journey Record — Original](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-journey.jpg) | ![Star Journey Record — Compact](https://raw.githubusercontent.com/notnedar/ruza-lang/main/docs/sample-ingame-journey-barlow.jpg) |
 
           ### Highlights / Fitur Utama
-          - **NEW — Dedicated Android Shizuku Navigation Menu & Live Status (\`v0.9.5\`):**
+          - **NEW — Major \`EN\` & \`ID\` Terminology Standardization (\`1,200+\` Strings Cleaned · \`v0.9.6\`):**
+            - **Character Tabs & Core Progression (\`EN\` & \`ID\`):** Unified **\`Star Blessing\`**, **\`Equipment\`**, and **\`Attunement\`**, separated living Kibo **\`Mounts\`** (\`Tunggangan\`) from **\`Vehicles\`** (\`Kendaraan\`), unified all **9 Farm Professions** (\`Kindling\`, \`Crafting\`, \`Logging\`, \`Elemental\`, \`Farming\`, \`Watering\`, \`Mining\`, \`Caretaking\`, \`Forging\`), and added the interned **\`元素\`** (\`Elemental\` / \`Elemen\`) string via the **VStringPool Slack Allocator** (**\`76,181\` VStringPool** / **\`79,787\` PC** / **\`79,316\` Android**).
+            - **Hotfix \`r3283940\` Sync & Delta-Update Backup Safeguard (\`PC\`):** Synced expected resource revision to **\`r3283940\`** (\`l6id5lhgpsnucovamff5a.r\`) with automatic JP sub-bundle recovery when delta updates carry over a previously patched \`Static UI\` container.
+          - **Dedicated Android Shizuku Navigation Menu & Live Status (\`v0.9.5\`):**
             - **Dedicated \`Shizuku\` Tab (Portrait & Landscape APK):** Added a direct \`Shizuku\` tab right in the mobile navigation bar with a live color-coded status dot (Green = Active & Connected, Amber = Needs Permission / Blocked, Red = Stopped / Not Installed), 1-tap **Open Shizuku** / **Authorize Shizuku** buttons, an in-app FAQ explaining that Shizuku only needs to stay running while patching, and automatic live refresh when returning from the Shizuku app.
           - **Compact Font Info Tooltip (\`?\`) & Security/CI Hardening (\`v0.9.4\`):**
             - **Compact Font \`?\` Info Tooltip (\`EN\` & \`ID\`):** Added a clickable/hoverable \`?\` icon right beside \`Compact font (PC Only)\` with a plain-language explanation of what Compact Font does, how to toggle it on/off anytime, and why it's 100% safe & reversible.

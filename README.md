@@ -69,8 +69,7 @@ An educational localization & asset-repacking suite demonstrating exact-size str
 | :---: | :---: |
 | ![Character Screen — Original Font](docs/sample-ingame-character.jpg) | ![Character Screen — Compact Font](docs/sample-ingame-character-barlow.jpg) |
 | ![Settings Menu — Original Font](docs/sample-ingame-en.jpg) | ![Settings Menu — Compact Font](docs/sample-ingame-settings-barlow.jpg) |
-
-![Star Journey Record Sample](docs/sample-ingame-journey.jpg)
+| ![Star Journey Record — Original Font](docs/sample-ingame-journey.jpg) | ![Star Journey Record — Compact Font](docs/sample-ingame-journey-barlow.jpg) |
 
 ---
 

@@ -58,7 +58,7 @@ pub const ANDROID_TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS; //
 
 // Verified client build metadata for version sync checks
 pub const EXPECTED_CLIENT_VERSION: &str = "1.0.2";
-pub const EXPECTED_RES_REVISION: &str = "3283940";
+pub const EXPECTED_RES_REVISION: &str = "3330236";
 pub const EXPECTED_BUILD_GUID: &str = "6310abcfe75841bcac713c29234fe986";
 
 // Verified Android client metadata (r3273851 / r3219596+, v1.0.0 — universal hotfix-proof engine)
@@ -69,6 +69,7 @@ pub const ANDROID_EXPECTED_RES_REV: &str = "3273851";
 // Constant Unity CAB directory name for ast_staticTextKeyConfig across PC & Android builds
 pub const STATIC_UI_CAB_NAME: &str = "CAB-d373fa6fedc5b221683a433ac01d8eb0";
 pub const KNOWN_PC_STATIC_UI_NAMES: &[&str] = &[
+    "qdfevq5hs3qgubrgdwoyua.r",
     "l6id5lhgpsnucovamff5a.r",
     "h3y7ujukwn9qbhoqhzkkg.r",
     "yr49bxop0f3reujfsmyfca.r",
@@ -91,15 +92,17 @@ const PC_FONT_DEF_A00_REL: &str = r"AzurPromiliaJP_Data\StreamingAssets\.res\def
 const JP_SDF_A00_CAB: &str = "CAB-85b17a1d6be0078245e2c5a5522a9a8c";
 const JP_SDF_B00_CAB: &str = "CAB-90bbe303cefb1750e1bd4584679caf08";
 
-// Known Original JP SHA-256 hashes (r3219598 / r3273853 / r3283940 PC + r3219596 Android)
+// Known Original JP SHA-256 hashes (r3219598 / r3273853 / r3283940 / r3330236 PC + r3219596 Android)
 pub const VSTRING_ORIG_SHAS: &[&str] = &[
     "99B8129D49586D26745630A76423609123DDCB1A7AAD3E0A971886B13336A878", // PC r3219598
     "60E09FA31AC7E43E2A74CB7E722CF19B3331A188817125A086A57A17A34987EE", // PC r3273853 / r3283940
+    "DE108554C38E466CCC9366752F1DC2D5A2E01B0ABB60ED4392F1C26835290F0B", // PC r3330236
 ];
 pub const STATIC_UI_ORIG_SHAS: &[&str] = &[
     "701F04842F5156DA177BD4946A1CF9B7C055F2A614003C2C13C8567FA14E0FC3", // PC r3219598
     "9771462BACB96C7EE544FE53D0D2A4E56E3576B1336D2A2EC6653BFEF1A6A138", // PC r3273853
     "EAD4A6131CC60ADDA486B413B487BDB1EEA9FB95FA466BFF4D364F9ACD236AB5", // PC r3283940
+    "F4F0FC7598C91EE19DCB78DB6553374AFB9776969182BF3A4369C529E69A8061", // PC r3330236
 ];
 pub const ANDROID_VSTRING_ORIG_SHAS: &[&str] = &[
     "C6BA69F2403102A9D4DBF2B3AB079ABBE7DE25896ABDB3969DD5B7988A2DB013", // Android r3219596
@@ -324,6 +327,7 @@ pub struct CustomPack {
     pub meta: CustomPackMeta,
     pub base: CustomBase,
     pub vstring: HashMap<usize, Vec<u8>>,
+    pub vstring_hash: HashMap<(u64, u32), Vec<u8>>,
     pub static_ui: HashMap<String, String>,
     pub builtin: HashMap<String, String>,
 }
@@ -391,10 +395,12 @@ pub fn parse_custom_pack_str(raw: &str, source_path: &str, file_name: &str) -> R
     );
 
     let mut vstring: HashMap<usize, Vec<u8>> = HashMap::new();
+    let mut vstring_hash: HashMap<(u64, u32), Vec<u8>> = HashMap::new();
     let mut static_ui: HashMap<String, String> = HashMap::new();
     let mut builtin: HashMap<String, String> = HashMap::new();
 
     let has_structured = obj.get("vstring").and_then(|v| v.as_object()).is_some()
+        || obj.get("vstring_jp").and_then(|v| v.as_object()).is_some()
         || obj.get("static_ui").and_then(|v| v.as_object()).is_some()
         || obj.get("builtin").and_then(|v| v.as_object()).is_some();
 
@@ -411,6 +417,19 @@ pub fn parse_custom_pack_str(raw: &str, source_path: &str, file_name: &str) -> R
                     .parse::<usize>()
                     .map_err(|_| format!("Custom pack vstring key \"{}\" must be a numeric ID.", k))?;
                 vstring.insert(id, s.as_bytes().to_vec());
+            }
+        }
+        if let Some(vjp_obj) = obj.get("vstring_jp").and_then(|v| v.as_object()) {
+            for (jp_text, val) in vjp_obj {
+                if jp_text.starts_with('_') {
+                    continue;
+                }
+                let Some(s) = val.as_str() else {
+                    return Err(format!("Custom pack vstring_jp[\"{}\"] must be a string.", jp_text));
+                };
+                let jp_bytes = jp_text.as_bytes();
+                let key = (fnv1a64(jp_bytes), jp_bytes.len() as u32);
+                vstring_hash.insert(key, s.as_bytes().to_vec());
             }
         }
         if let Some(ui_obj) = obj.get("static_ui").and_then(|v| v.as_object()) {
@@ -456,10 +475,11 @@ pub fn parse_custom_pack_str(raw: &str, source_path: &str, file_name: &str) -> R
         }
     }
 
-    let total_count = vstring.len() + static_ui.len() + builtin.len();
+    let vstring_total = vstring.len() + vstring_hash.len();
+    let total_count = vstring_total + static_ui.len() + builtin.len();
     if total_count == 0 {
         return Err(
-            "Custom pack contains 0 translation entries. Add entries under \"vstring\", \"static_ui\", or \"builtin\" (or provide a flat ID->text JSON dictionary)."
+            "Custom pack contains 0 translation entries. Add entries under \"vstring\", \"vstring_jp\", \"static_ui\", or \"builtin\" (or provide a flat ID->text JSON dictionary)."
                 .to_string(),
         );
     }
@@ -471,7 +491,7 @@ pub fn parse_custom_pack_str(raw: &str, source_path: &str, file_name: &str) -> R
         code,
         author,
         base: base.as_str().to_string(),
-        vstring_count: vstring.len(),
+        vstring_count: vstring_total,
         static_ui_count: static_ui.len(),
         builtin_count: builtin.len(),
         total_count,
@@ -481,6 +501,7 @@ pub fn parse_custom_pack_str(raw: &str, source_path: &str, file_name: &str) -> R
         meta,
         base,
         vstring,
+        vstring_hash,
         static_ui,
         builtin,
     })
@@ -620,6 +641,7 @@ pub fn is_valid_game_folder(dir: &Path) -> bool {
 
 pub fn auto_detect_game_folder() -> String {
     let mut candidates: Vec<PathBuf> = vec![
+        PathBuf::from(r"C:\Games\YostarGames\AZUPRO_JP"),
         PathBuf::from(r"E:\Program Files (x86)\YostarGames\AZUPRO_JP"),
         PathBuf::from(r"C:\Program Files (x86)\YostarGames\AZUPRO_JP"),
         PathBuf::from(r"D:\Program Files (x86)\YostarGames\AZUPRO_JP"),
@@ -633,6 +655,7 @@ pub fn auto_detect_game_folder() -> String {
     for drive in b'C'..=b'Z' {
         let root = format!("{}:\\", drive as char);
         if Path::new(&root).exists() {
+            candidates.push(PathBuf::from(&root).join(r"Games\YostarGames\AZUPRO_JP"));
             candidates.push(PathBuf::from(&root).join(r"Program Files (x86)\YostarGames\AZUPRO_JP"));
             candidates.push(PathBuf::from(&root).join(r"Program Files\YostarGames\AZUPRO_JP"));
             candidates.push(PathBuf::from(&root).join(r"YostarGames\AZUPRO_JP"));
@@ -1607,6 +1630,9 @@ pub fn build_vstring_lookup(
                 direct_overrides.insert(pc_id, bytes.clone());
             }
         }
+        for (&fp, bytes) in &c.vstring_hash {
+            by_hash.insert(fp, bytes.clone());
+        }
     }
     Ok((by_hash, direct_overrides))
 }
@@ -2319,27 +2345,45 @@ where
 
     on_sub(replaced, "Compressing (LZ4HC exact) & UnityCN encrypting Static UI...");
     let total_budget = sub_size - bundle.data_start;
-    let mut comp_blocks: Vec<Vec<u8>> = Vec::with_capacity(bundle.blocks.len());
-    let mut sf_pos = 0usize;
-    let mut used_comp = 0usize;
-    let last_idx = bundle.blocks.len() - 1;
-    for (idx, blk) in bundle.blocks.iter().enumerate() {
-        let slice = &new_sf[sf_pos..sf_pos + blk.u_size];
-        sf_pos += blk.u_size;
-        let mut c = if idx < last_idx {
-            lz4_compress(slice, 1024)
-        } else {
-            if used_comp >= total_budget {
-                return Err(format!("Static UI compressed blocks exceeded budget ({} >= {})", used_comp, total_budget));
+    let compress_blocks = |optimal: bool| -> Result<Vec<Vec<u8>>, String> {
+        let mut out: Vec<Vec<u8>> = Vec::with_capacity(bundle.blocks.len());
+        let mut sf_pos = 0usize;
+        let mut used_comp = 0usize;
+        let last_idx = bundle.blocks.len() - 1;
+        for (idx, blk) in bundle.blocks.iter().enumerate() {
+            let slice = &new_sf[sf_pos..sf_pos + blk.u_size];
+            sf_pos += blk.u_size;
+            let mut c = if idx < last_idx {
+                if optimal {
+                    lz4_compress_optimal(slice, 4096)
+                } else {
+                    lz4_compress(slice, 1024)
+                }
+            } else {
+                if used_comp >= total_budget {
+                    return Err(format!(
+                        "Static UI compressed blocks exceeded budget ({} >= {})",
+                        used_comp, total_budget
+                    ));
+                }
+                if optimal {
+                    lz4_compress_exact_optimal(slice, total_budget - used_comp, 4096)?
+                } else {
+                    lz4_compress_exact(slice, total_budget - used_comp, 1024)?
+                }
+            };
+            if (blk.flags & 0x100) != 0 {
+                bundle.cipher.encrypt_block_in_place(&mut c, idx);
             }
-            lz4_compress_exact(slice, total_budget - used_comp, 1024)?
-        };
-        if (blk.flags & 0x100) != 0 {
-            bundle.cipher.encrypt_block_in_place(&mut c, idx);
+            used_comp += c.len();
+            out.push(c);
         }
-        used_comp += c.len();
-        comp_blocks.push(c);
-    }
+        Ok(out)
+    };
+    let comp_blocks = match compress_blocks(false) {
+        Ok(v) => v,
+        Err(_) => compress_blocks(true)?,
+    };
 
     let mut new_bi_plain = Vec::with_capacity(128);
     new_bi_plain.extend_from_slice(&bundle.data_hash);

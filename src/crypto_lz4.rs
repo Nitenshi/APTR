@@ -355,16 +355,118 @@ fn encode_sequences(src: &[u8], seqs: &[Lz4Seq], tail_start: usize) -> Vec<u8> {
     out
 }
 
-pub fn lz4_compress(src: &[u8], chain_depth: usize) -> Vec<u8> {
-    let (seqs, anchor) = find_hc_sequences(src, chain_depth);
-    encode_sequences(src, &seqs, anchor)
+fn find_optimal_sequences(src: &[u8], chain_depth: usize) -> (Vec<Lz4Seq>, usize) {
+    let n = src.len();
+    if n < 13 {
+        return (Vec::new(), 0);
+    }
+    let mut head = vec![-1i32; 1 << 16];
+    let mut prev = vec![-1i32; n];
+    let mflimit = n - 12;
+    let matchlimit = n - 5;
+
+    let mut match_lens = vec![0usize; n];
+    let mut match_offs = vec![0usize; n];
+    for pos in 0..mflimit {
+        let (best_len, best_off) = find_best_match(src, pos, matchlimit, &head, &prev, chain_depth);
+        insert_hash(src, pos, &mut head, &mut prev);
+        if best_len >= 4 {
+            match_lens[pos] = best_len;
+            match_offs[pos] = best_off;
+        }
+    }
+
+    const INF: usize = usize::MAX / 4;
+    let mut seq_cost = vec![INF; n + 1];
+    let mut best_match_at = vec![INF; n + 1];
+    let mut best_match_len = vec![0usize; n + 1];
+    let mut choice_pos = vec![usize::MAX; n + 1];
+
+    #[inline]
+    fn lit_cost(l: usize) -> usize {
+        1 + l + if l >= 15 { 1 + (l - 15) / 255 } else { 0 }
+    }
+    #[inline]
+    fn match_cost(ml: usize) -> usize {
+        2 + if ml >= 19 { 1 + (ml - 19) / 255 } else { 0 }
+    }
+
+    for i in (0..=n).rev() {
+        let mut best = lit_cost(n - i);
+        let mut best_p = usize::MAX;
+
+        if i < mflimit && match_lens[i] >= 4 {
+            let max_ml = match_lens[i];
+            let mut bm = INF;
+            let mut bml = 0usize;
+            for ml in 4..=max_ml {
+                let c = match_cost(ml) + seq_cost[i + ml];
+                if c < bm {
+                    bm = c;
+                    bml = ml;
+                }
+            }
+            best_match_at[i] = bm;
+            best_match_len[i] = bml;
+        }
+
+        if i < mflimit {
+            let max_l = (mflimit - 1 - i).min(269);
+            for l in 0..=max_l {
+                let p = i + l;
+                if best_match_at[p] < INF {
+                    let c = lit_cost(l) + best_match_at[p];
+                    if c < best {
+                        best = c;
+                        best_p = p;
+                    }
+                }
+            }
+            if i + 1 < mflimit {
+                let next_p = choice_pos[i + 1];
+                if next_p != usize::MAX && next_p >= i + 270 {
+                    let l = next_p - i;
+                    let c = lit_cost(l) + best_match_at[next_p];
+                    if c < best {
+                        best = c;
+                        best_p = next_p;
+                    }
+                }
+            }
+        }
+
+        seq_cost[i] = best;
+        choice_pos[i] = best_p;
+    }
+
+    let mut seqs = Vec::with_capacity(n / 16 + 16);
+    let mut cur = 0usize;
+    while cur < n {
+        let p = choice_pos[cur];
+        if p == usize::MAX {
+            break;
+        }
+        let ml = best_match_len[p];
+        seqs.push(Lz4Seq {
+            lit_start: cur,
+            lit_len: p - cur,
+            offset: match_offs[p],
+            match_len: ml,
+        });
+        cur = p + ml;
+    }
+    (seqs, cur)
 }
 
-pub fn lz4_compress_exact(src: &[u8], target_size: usize, chain_depth: usize) -> Result<Vec<u8>, String> {
-    let (all_seqs, anchor) = find_hc_sequences(src, chain_depth);
-    let min_size = measure_encoded_size(&all_seqs, anchor, src.len());
+fn tune_sequences_exact(
+    src: &[u8],
+    all_seqs: &[Lz4Seq],
+    anchor: usize,
+    target_size: usize,
+) -> Result<Vec<u8>, String> {
+    let min_size = measure_encoded_size(all_seqs, anchor, src.len());
     if min_size == target_size {
-        return Ok(encode_sequences(src, &all_seqs, anchor));
+        return Ok(encode_sequences(src, all_seqs, anchor));
     }
     if min_size > target_size {
         return Err(format!(
@@ -456,6 +558,36 @@ pub fn lz4_compress_exact(src: &[u8], target_size: usize, chain_depth: usize) ->
         return Err("Exact LZ4HC round-trip mismatch".into());
     }
     Ok(buf)
+}
+
+pub fn lz4_compress(src: &[u8], chain_depth: usize) -> Vec<u8> {
+    let (seqs, anchor) = find_hc_sequences(src, chain_depth);
+    encode_sequences(src, &seqs, anchor)
+}
+
+pub fn lz4_compress_optimal(src: &[u8], chain_depth: usize) -> Vec<u8> {
+    let (seqs, anchor) = find_optimal_sequences(src, chain_depth);
+    encode_sequences(src, &seqs, anchor)
+}
+
+pub fn lz4_compress_exact(src: &[u8], target_size: usize, chain_depth: usize) -> Result<Vec<u8>, String> {
+    let (all_seqs, anchor) = find_hc_sequences(src, chain_depth);
+    match tune_sequences_exact(src, &all_seqs, anchor, target_size) {
+        Ok(buf) => Ok(buf),
+        Err(_) => {
+            let (opt_seqs, opt_anchor) = find_optimal_sequences(src, chain_depth.max(4096));
+            tune_sequences_exact(src, &opt_seqs, opt_anchor, target_size)
+        }
+    }
+}
+
+pub fn lz4_compress_exact_optimal(
+    src: &[u8],
+    target_size: usize,
+    chain_depth: usize,
+) -> Result<Vec<u8>, String> {
+    let (opt_seqs, opt_anchor) = find_optimal_sequences(src, chain_depth);
+    tune_sequences_exact(src, &opt_seqs, opt_anchor, target_size)
 }
 
 pub struct UnityCnCipher {

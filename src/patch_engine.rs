@@ -49,16 +49,16 @@ impl FontMode {
     }
 }
 
-pub const VSTRING_STRINGS: usize = 76181;
+pub const VSTRING_STRINGS: usize = 76891;
 pub const STATIC_UI_STRINGS: usize = 3135;
 pub const STATIC_PKG_STRINGS: usize = 113;
 pub const RESOURCES_STRINGS: usize = 358;
-pub const TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS + STATIC_PKG_STRINGS + RESOURCES_STRINGS; // 79,787
-pub const ANDROID_TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS; // 79,316 (writable external .res bundles; zero APK re-signing)
+pub const TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS + STATIC_PKG_STRINGS + RESOURCES_STRINGS; // 80,497
+pub const ANDROID_TOTAL_STRINGS: usize = VSTRING_STRINGS + STATIC_UI_STRINGS; // 80,026 (writable external .res bundles; zero APK re-signing)
 
 // Verified client build metadata for version sync checks
 pub const EXPECTED_CLIENT_VERSION: &str = "1.0.2";
-pub const EXPECTED_RES_REVISION: &str = "3330236";
+pub const EXPECTED_RES_REVISION: &str = "3386147";
 pub const EXPECTED_BUILD_GUID: &str = "6310abcfe75841bcac713c29234fe986";
 
 // Verified Android client metadata (r3273851 / r3219596+, v1.0.0 — universal hotfix-proof engine)
@@ -92,11 +92,12 @@ const PC_FONT_DEF_A00_REL: &str = r"AzurPromiliaJP_Data\StreamingAssets\.res\def
 const JP_SDF_A00_CAB: &str = "CAB-85b17a1d6be0078245e2c5a5522a9a8c";
 const JP_SDF_B00_CAB: &str = "CAB-90bbe303cefb1750e1bd4584679caf08";
 
-// Known Original JP SHA-256 hashes (r3219598 / r3273853 / r3283940 / r3330236 PC + r3219596 Android)
+// Known Original JP SHA-256 hashes (r3219598 / r3273853 / r3283940 / r3330236 / r3386147 PC + r3219596 Android)
 pub const VSTRING_ORIG_SHAS: &[&str] = &[
     "99B8129D49586D26745630A76423609123DDCB1A7AAD3E0A971886B13336A878", // PC r3219598
     "60E09FA31AC7E43E2A74CB7E722CF19B3331A188817125A086A57A17A34987EE", // PC r3273853 / r3283940
     "DE108554C38E466CCC9366752F1DC2D5A2E01B0ABB60ED4392F1C26835290F0B", // PC r3330236
+    "D8969FA79445591B2A03B2AE8CC4ED02B5DD78922E021A65516A5B875874BE57", // PC r3386147
 ];
 pub const STATIC_UI_ORIG_SHAS: &[&str] = &[
     "701F04842F5156DA177BD4946A1CF9B7C055F2A614003C2C13C8567FA14E0FC3", // PC r3219598
@@ -1222,9 +1223,15 @@ where
             let state_lbl = match state.as_str() {
                 "patched_en" => "ENGLISH",
                 "patched_id" => "INDONESIAN",
-                "patched_custom" => "CUSTOM",
-                "original" => "ORIGINAL JP",
-                _ => "MODIFIED",
+                "patched_custom" => {
+                    if state_file.vstring.custom_code.eq_ignore_ascii_case("TR") {
+                        "TÜRKÇE"
+                    } else {
+                        "CUSTOM"
+                    }
+                }
+                "original" => "ORİJİNAL JP",
+                _ => "DEĞİŞTİRİLMİŞ",
             };
             log(
                 &format!(
@@ -1297,9 +1304,15 @@ where
             let state_lbl = match state.as_str() {
                 "patched_en" => "ENGLISH",
                 "patched_id" => "INDONESIAN",
-                "patched_custom" => "CUSTOM",
-                "original" => "ORIGINAL JP",
-                _ => "MODIFIED",
+                "patched_custom" => {
+                    if state_file.static_ui.custom_code.eq_ignore_ascii_case("TR") {
+                        "TÜRKÇE"
+                    } else {
+                        "CUSTOM"
+                    }
+                }
+                "original" => "ORİJİNAL JP",
+                _ => "DEĞİŞTİRİLMİŞ",
             };
             log(
                 &format!(
@@ -1403,10 +1416,16 @@ where
         let state_lbl = match state.as_str() {
             "patched_en" => "ENGLISH",
             "patched_id" => "INDONESIAN",
-            "patched_custom" => "CUSTOM",
-            "original" => "ORIGINAL JP",
-            "modified" => "MODIFIED",
-            _ => "MISSING",
+            "patched_custom" => {
+                if st_entry.custom_code.eq_ignore_ascii_case("TR") {
+                    "TÜRKÇE"
+                } else {
+                    "CUSTOM"
+                }
+            }
+            "original" => "ORİJİNAL JP",
+            "modified" => "DEĞİŞTİRİLMİŞ",
+            _ => "EKSİK",
         };
         log(
             &format!(
@@ -2146,6 +2165,7 @@ where
         VSTRING_KNOWN_ID_SHAS,
         log,
     )?;
+    let code = custom.map(|c| c.meta.code.as_str()).unwrap_or_else(|| lang.short_code());
     if check_no_backup_switch_guard_v2(
         target,
         &bak,
@@ -2158,7 +2178,7 @@ where
     )? {
         let cnt = state_file.vstring.matched_count.max(VSTRING_STRINGS);
         log(
-            &format!("  VStringPool [{}] already matches {} ({} strings).", disc.file_name, lang.short_code(), cnt),
+            &format!("  VStringPool [{}] already matches {} ({} strings).", disc.file_name, code, cnt),
             LogLevel::Ok,
         );
         on_sub(cnt, "VStringPool already up-to-date");
@@ -2166,7 +2186,6 @@ where
     }
 
     let src_path = if bak.is_file() { &bak } else { target };
-    let code = custom.map(|c| c.meta.code.as_str()).unwrap_or_else(|| lang.short_code());
     let orig_buf = fs::read(src_path).map_err(|e| format!("Read VStringPool failed: {}", e))?;
     let (out_buf, rewritten) = patch_vstring_universal_bytes(&orig_buf, lang, custom, true, log, on_sub)?;
 

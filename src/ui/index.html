@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ruza-Lang Patcher v0.9.6 — EN / ID + Custom Packs</title>
+<title>Azur Promilia Türkçe Yama</title>
 <style>
   :root {
     --rail-w: 68px;
@@ -128,9 +128,9 @@
   }
   .rail-ver {
     font-family: "Cascadia Code", "Consolas", monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.6px;
-    color: rgba(232, 210, 160, 0.78);
+    font-size: 8.5px;
+    letter-spacing: 0.3px;
+    color: rgba(232, 210, 160, 0.82);
   }
 
   .rail-nav {
@@ -228,7 +228,21 @@
     background: #f3eee2;
     border-color: rgba(255, 255, 255, 0.65);
   }
-  .lang-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .lang-badge-tr {
+    width: 42px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: #f3eee2;
+    color: var(--ivory-ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   /* ==================== RIGHT STAGE ==================== */
   .stage {
@@ -684,8 +698,8 @@
     align-items: center;
     gap: 6px;
     height: 28px;
-    max-width: 244px;
-    min-width: 154px;
+    max-width: 370px;
+    min-width: 180px;
     flex: 1;
     padding: 0 6px 0 9px;
     border-radius: 5px;
@@ -959,7 +973,7 @@
 
   .btn-hero-cta {
     height: 40px;
-    min-width: 196px;
+    min-width: 210px;
     padding: 0 22px;
     border-radius: 6px;
     border: 1px solid rgba(255, 255, 255, 0.88);
@@ -973,6 +987,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 6px 22px rgba(8, 14, 24, 0.36), inset 0 1px 0 #ffffff;
     transition: all 0.16s ease;
@@ -1173,8 +1188,8 @@
   .pkg-state.patched_en .pkg-dot { background: var(--sky-deep); }
   .pkg-state.patched_id { color: var(--jade); }
   .pkg-state.patched_id .pkg-dot { background: var(--jade); }
-  .pkg-state.patched_custom { color: #5b48a8; }
-  .pkg-state.patched_custom .pkg-dot { background: #5b48a8; }
+  .pkg-state.patched_custom { color: var(--jade); }
+  .pkg-state.patched_custom .pkg-dot { background: var(--jade); }
   .pkg-state.original { color: var(--ink-soft); }
   .pkg-state.modified { color: var(--amber); }
   .pkg-state.modified .pkg-dot { background: var(--amber); }
@@ -1393,43 +1408,39 @@
 <div class="shell">
   <!-- LEFT SLIM LAUNCHER RAIL -->
   <aside class="rail">
-    <div class="rail-brand" data-drag="1" title="Ruza-Lang v0.9.6">
+    <div class="rail-brand" data-drag="1" title="Azur Promilia Türkçe Yama · r3386147">
       <div class="mark-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M6.5 4.5H13.8C16.4 4.5 18 6 18 8.3C18 10.3 16.7 11.7 14.5 12L18.5 19.5H15.4L11.8 12.4H9V19.5H6.5V4.5ZM9 6.8V10.3H13.4C14.7 10.3 15.5 9.6 15.5 8.5C15.5 7.4 14.7 6.8 13.4 6.8H9Z" fill="#f3eee2"/>
-          <path d="M16.5 4.5L19.5 4.5L19.5 7.5" stroke="#e8d2a0" stroke-width="1.3"/>
-        </svg>
+        <span style="font-size:13px;font-weight:800;letter-spacing:0.6px;color:#f3eee2;">TR</span>
       </div>
-      <span class="rail-ver">0.9.6</span>
+      <span class="rail-ver">r3386147</span>
     </div>
 
     <nav class="rail-nav">
-      <button id="navHome" class="nav-btn active" data-tab="home" title="Launcher">
+      <button id="navHome" class="nav-btn active" data-tab="home" title="Ana Sayfa">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4.5v-6h-5v6H5a1 1 0 01-1-1v-9.5z"/></svg>
-        <span id="navLblHome" class="nav-lbl">Home</span>
+        <span id="navLblHome" class="nav-lbl">Ana Sayfa</span>
       </button>
-      <button id="navPackages" class="nav-btn" data-tab="packages" title="Packages & Folder">
+      <button id="navPackages" class="nav-btn" data-tab="packages" title="Oyun Klasörü ve Paketler">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.8v8.4L12 21l-8.5-4.8V7.8L12 3z"/><path d="M12 12l8.5-4.2M12 12v9M12 12L3.5 7.8"/></svg>
-        <span id="navLblPackages" class="nav-lbl">Files</span>
+        <span id="navLblPackages" class="nav-lbl">Dosyalar</span>
       </button>
-      <button id="navAndroid" class="nav-btn" data-tab="android" title="Android (ADB)">
+      <button id="navAndroid" class="nav-btn" data-tab="android" title="Android (ADB)" style="display:none;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg>
         <span id="navLblAndroid" class="nav-lbl">Android</span>
       </button>
-      <button id="navNews" class="nav-btn" data-tab="news" title="In-Game News Cache">
+      <button id="navNews" class="nav-btn" data-tab="news" title="Oyun İçi Duyuru Önbelleği (EN)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        <span id="navLblNews" class="nav-lbl">News</span>
+        <span id="navLblNews" class="nav-lbl">Duyuru</span>
       </button>
-      <button id="navLog" class="nav-btn" data-tab="log" title="Execution Log">
+      <button id="navLog" class="nav-btn" data-tab="log" title="İşlem Günlüğü">
         <span id="logDot" class="nav-dot"></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
-        <span id="navLblLog" class="nav-lbl">Log</span>
+        <span id="navLblLog" class="nav-lbl">Günlük</span>
       </button>
     </nav>
 
-    <div class="rail-foot" title="Switch target patch &amp; UI language">
-      <button id="langEn" class="lang-btn active">EN</button>
-      <button id="langId" class="lang-btn">ID</button>
+    <div class="rail-foot" title="Gömülü Türkçe Dil Paketi (TR)">
+      <span class="lang-badge-tr">TR</span>
     </div>
   </aside>
 
@@ -1447,10 +1458,10 @@
       </div>
 
       <div class="win-ctrls">
-        <button id="btnWinMin" class="win-btn" title="Minimize">
+        <button id="btnWinMin" class="win-btn" title="Simge Durumuna Küçült">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5h10"/></svg>
         </button>
-        <button id="btnWinClose" class="win-btn close" title="Close">
+        <button id="btnWinClose" class="win-btn close" title="Kapat">
           <!-- Tapered 4-petal geometric X matching in-game close icon -->
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
             <path d="M2.2 2.2L8 6.9L13.8 2.2L9.1 8L13.8 13.8L8 9.1L2.2 13.8L6.9 8L2.2 2.2Z"/>
@@ -1463,42 +1474,42 @@
     <section id="viewHome" class="view active">
       <div class="hero-canvas" data-drag="1">
         <div class="hero-copy">
-          <h1 class="hero-title">Ruza-Lang</h1>
+          <h1 class="hero-title">Azur Promilia TR</h1>
           <div class="hero-rule"></div>
           <p id="heroDesc" class="hero-desc">
-            English &amp; Indonesian client localization with exact&#8209;size repacking, SHA&#8209;256 verification, and safe one&#8209;click rollback.
+            Oyun dosyalarını birebir bayt boyutu ve SHA&#8209;256 doğrulamasıyla Türkçeleştirir; tek tıkla orijinal Japoncaya geri dönebilirsiniz.
           </p>
           <div class="hero-meta-stack">
             <button id="heroStateBtn" class="hero-state-link" type="button">
               <span id="heroStateDot" class="state-diamond"></span>
-              <span id="heroStateText">Scanning target installation...</span>
+              <span id="heroStateText">Oyun klasörü taranıyor...</span>
             </button>
             <div style="display:flex;align-items:center;gap:12px;">
               <button id="heroVerBtn" class="hero-ver-btn" type="button" style="display:none;">
                 <span class="hero-ver-dot"></span>
-                <span id="heroVerText">Client v1.0.2 (r3283940) &middot; Synced</span>
+                <span id="heroVerText">İstemci v1.0.2 (r3386147) &middot; Uyumlu</span>
               </button>
               <button id="btnShowHomeLog" class="hero-ver-btn" type="button" style="display:none;text-decoration:underline;text-underline-offset:3px;">
-                <span id="btnShowHomeLogText">Show Activity Log</span>
+                <span id="btnShowHomeLogText">İşlem Günlüğünü Göster</span>
               </button>
             </div>
             <button id="heroCustomBtn" class="hero-custom-btn" type="button">
-              <span id="heroCustomText">Custom Pack active</span>
+              <span id="heroCustomText">Özel dil paketi aktif</span>
             </button>
-            <button id="heroUpdateBtn" class="hero-update-btn" type="button">
+            <button id="heroUpdateBtn" class="hero-update-btn" type="button" style="display:none;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-5 5m5-5l5 5"/></svg>
-              <span id="heroUpdateText">Update available</span>
+              <span id="heroUpdateText"></span>
             </button>
           </div>
         </div>
 
-        <!-- Live Activity Log Feed (open by default in lower-left white space; stays live on Install Patch / Translate News / Rollback) -->
+        <!-- Live Activity Log Feed -->
         <div id="homeLogBox" class="home-log-box open">
           <div class="home-log-head">
-            <span id="homeLogTitle" class="home-log-title">Activity Log</span>
+            <span id="homeLogTitle" class="home-log-title">İşlem Günlüğü</span>
             <div class="home-log-ctrls">
-              <button id="btnHomeLogFull" class="home-log-link" type="button">Full Log</button>
-              <button id="btnHomeLogHide" class="home-log-link" type="button" title="Hide">&times;</button>
+              <button id="btnHomeLogFull" class="home-log-link" type="button">Tam Günlük</button>
+              <button id="btnHomeLogHide" class="home-log-link" type="button" title="Gizle">&times;</button>
             </div>
           </div>
           <div id="homeLogBody" class="home-log-body"></div>
@@ -1511,41 +1522,37 @@
 
         <div class="dock-left">
           <div class="dock-status">
-            <span id="progStage" class="dock-stage">Ready &mdash; inspect target folder to verify status.</span>
-            <span id="progCount" class="dock-count">0 / 79,787</span>
+            <span id="progStage" class="dock-stage">Hazır &mdash; oyun klasörü taranıyor...</span>
+            <span id="progCount" class="dock-count">0 / 80.497</span>
           </div>
           <div class="dock-meta-row">
-            <div class="mode-seg" role="group" aria-label="Target platform">
+            <div class="mode-seg" role="group" aria-label="Target platform" style="display:none;">
               <button id="modePc" class="mode-btn active" type="button">PC</button>
               <button id="modeAndroid" class="mode-btn" type="button">Android</button>
             </div>
             <div class="path-strip">
               <svg id="dockIconPc" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(220,232,244,0.65)" stroke-width="1.8" style="flex-shrink:0;"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
               <svg id="dockIconAndroid" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(220,232,244,0.72)" stroke-width="1.8" style="display:none;flex-shrink:0;"><rect x="6" y="3" width="12" height="18" rx="2.2"/><path d="M10.5 18h3"/></svg>
-              <button id="homePathText" class="path-strip-text" type="button" title="Click to browse target folder">Detecting folder...</button>
-              <button id="btnAutoQuick" class="icon-tiny" type="button" title="Auto-Scan folder">
+              <button id="homePathText" class="path-strip-text" type="button" title="Oyun klasörünü seçmek için tıklayın">Klasör aranıyor...</button>
+              <button id="btnAutoQuick" class="icon-tiny" type="button" title="Klasörü Otomatik Bul">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
               </button>
-              <button id="btnScanQuick" class="icon-tiny" type="button" title="Re-inspect SHA-256 status">
+              <button id="btnScanQuick" class="icon-tiny" type="button" title="Durumu Yeniden Tara (SHA-256)">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 12a8 8 0 10-2.3 5.6M20 12V6m0 6h-6"/></svg>
               </button>
-              <button id="btnDockGuide" class="icon-tiny" type="button" title="How to connect Android (ADB)" style="display:none;">
+              <button id="btnDockGuide" class="icon-tiny" type="button" title="Android ADB Rehberi" style="display:none;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 015 1c0 1.6-2.5 2-2.5 3.3"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor"/></svg>
               </button>
             </div>
             <span class="dock-sep"></span>
-            <button id="btnRollback" class="btn-rollback-quiet" type="button">
+            <button id="btnRollback" class="btn-rollback-quiet" type="button" title="Yedeklerden orijinal Japonca dosyalara dön">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 10h10a5.5 5.5 0 110 11H9M4 10l4-4M4 10l4 4"/></svg>
-              <span id="btnRollbackText">Rollback JP</span>
+              <span id="btnRollbackText">Orijinal JP'ye Dön</span>
             </button>
           </div>
         </div>
 
         <div class="dock-actions">
-          <button id="btnNews" class="btn-news-dock" type="button" title="Translate 16 cached in-game announcements">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-            <span id="btnNewsText">Translate News (EN)</span>
-          </button>
           <div id="dockCtaCard" class="dock-cta-card">
             <div id="fontOptRow" class="dock-font-row">
               <label id="fontOptWrap" class="dock-font-check">
@@ -1553,19 +1560,19 @@
                 <span class="chk-box" aria-hidden="true">
                   <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="#161d28" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2L4.8 8.8L9.8 3.2"/></svg>
                 </span>
-                <span id="chkBarlowLabel">Compact font (PC Only)</span>
+                <span id="chkBarlowLabel">Kompakt yazı tipi (Barlow)</span>
               </label>
               <span id="fontTipWrap" class="font-tip-wrap">
-                <button id="btnFontHelp" class="font-help-btn" type="button" aria-label="About Compact font" aria-describedby="fontTooltip">?</button>
+                <button id="btnFontHelp" class="font-help-btn" type="button" aria-label="Kompakt yazı tipi hakkında" aria-describedby="fontTooltip">?</button>
                 <div id="fontTooltip" class="font-tooltip" role="tooltip">
-                  <div id="fontTipTitle" class="font-tip-title">What is Compact Font?</div>
+                  <div id="fontTipTitle" class="font-tip-title">Kompakt Yazı Tipi Nedir?</div>
                   <ul id="fontTipList" class="font-tip-list"></ul>
                 </div>
               </span>
             </div>
             <button id="btnPatch" class="btn-hero-cta" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 18h16"/></svg>
-              <span id="btnPatchText">Install Patch (EN)</span>
+              <span id="btnPatchText">Türkçe Yamayı Kur</span>
             </button>
           </div>
         </div>
@@ -1577,63 +1584,61 @@
       <div class="sub-wrap">
         <div class="glass-sheet">
           <div class="sec-bar">
-            <span id="lblFolder">Target Directory</span>
+            <span id="lblFolder">Hedef Oyun Klasörü</span>
             <div class="sec-bar-right">
-              <span id="folderHint">Auto-detects target installation</span>
-              <button id="btnContribute" class="btn-bar-link" type="button">Contribute</button>
+              <span id="folderHint">Oyun kurulumu otomatik algılanır</span>
             </div>
           </div>
           <div class="rows-block">
             <div class="set-row">
               <div>
-                <div id="lblFolderRow" class="set-label">Installation Folder</div>
-                <div id="lblFolderSub" class="set-sub">Contains client executable and asset bundles</div>
+                <div id="lblFolderRow" class="set-label">Kurulum Klasörü</div>
+                <div id="lblFolderSub" class="set-sub">AzurPromiliaJP.exe dosyasının bulunduğu AZUPRO_JP klasörü</div>
               </div>
               <div class="set-right" style="gap: 7px;">
-                <input id="folderInput" class="path-field" type="text" placeholder="Select target installation directory..." />
-                <button id="btnAuto" class="btn-white" type="button">Auto-Scan</button>
-                <button id="btnBrowse" class="btn-white" type="button">Browse</button>
-                <button id="btnScan" class="btn-white" type="button">Inspect</button>
+                <input id="folderInput" class="path-field" type="text" placeholder="Oyun kurulum klasörünü seçin..." />
+                <button id="btnAuto" class="btn-white" type="button">Otomatik Bul</button>
+                <button id="btnBrowse" class="btn-white" type="button">Gözat</button>
+                <button id="btnScan" class="btn-white" type="button">Tara</button>
               </div>
             </div>
             <div class="set-row">
               <div>
-                <div id="lblVerRow" class="set-label">Client Version Sync</div>
-                <div id="lblVerSub" class="set-sub">Verified for client v1.0.2 (r3283940 · Auto-Sync)</div>
+                <div id="lblVerRow" class="set-label">İstemci Sürüm Uyumu</div>
+                <div id="lblVerSub" class="set-sub">v1.0.2 (r3386147) için doğrulandı</div>
               </div>
               <div class="set-right">
-                <span id="pkgVerDetected" class="pkg-count">v1.0.2 &middot; r3283940</span>
-                <span id="pkgVerState" class="pkg-state patched_id"><span class="pkg-dot"></span>Synced</span>
+                <span id="pkgVerDetected" class="pkg-count">v1.0.2 &middot; r3386147</span>
+                <span id="pkgVerState" class="pkg-state patched_id"><span class="pkg-dot"></span>Uyumlu</span>
               </div>
             </div>
             <div class="set-row">
               <div>
-                <div id="lblCustomRow" class="set-label">Custom Language Pack (BYOL)</div>
-                <div id="lblCustomSub" class="set-sub">Load your own .json language pack (PC &amp; Android) or export starter template</div>
+                <div id="lblCustomRow" class="set-label">Dil Paketi</div>
+                <div id="lblCustomSub" class="set-sub">Gömülü Türkçe paket (80.139 kayıt · r3386147) — isterseniz harici .json yükleyebilirsiniz</div>
               </div>
               <div class="set-right" style="gap: 7px;">
-                <span id="customStateBadge" class="pkg-state original" style="min-width:auto;"><span class="pkg-dot"></span>Built-in</span>
-                <button id="btnExportTemplate" class="btn-white" type="button">Template</button>
-                <button id="btnLoadCustom" class="btn-white" type="button">Load JSON</button>
-                <button id="btnClearCustom" class="btn-white danger-text" type="button" style="display:none;">Clear</button>
+                <span id="customStateBadge" class="pkg-state patched_id" style="min-width:auto;"><span class="pkg-dot"></span>Gömülü TR</span>
+                <button id="btnExportTemplate" class="btn-white" type="button">Şablon</button>
+                <button id="btnLoadCustom" class="btn-white" type="button">JSON Yükle</button>
+                <button id="btnClearCustom" class="btn-white danger-text" type="button" style="display:none;">Kaldır</button>
               </div>
             </div>
           </div>
 
           <div class="sec-bar">
-            <span id="lblPackagesSec">Client Localization Packages</span>
-            <span class="sec-bar-right" id="pkgSummaryRight">79,787 verified strings</span>
+            <span id="lblPackagesSec">Oyun Dil Paketleri</span>
+            <span class="sec-bar-right" id="pkgSummaryRight">80.497 doğrulanmış dize</span>
           </div>
           <div class="rows-block" id="targetsList" style="margin-bottom: 6px;"></div>
 
           <div class="sheet-footer">
             <div id="sheetNote" class="sheet-note">
-              Backups saved in <code>_ENPatchBackup\</code> &middot; Exact byte sizes &middot; SHA-256 verified
+              Yedekler <code>_ENPatchBackup\</code> klasöründe saklanır &middot; Birebir boyut &middot; SHA-256 doğrulamalı
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <button id="btnCheckUpdate" class="btn-white" type="button">Check Updates</button>
               <button id="btnRollbackPkg" class="btn-charcoal" type="button">
-                <span id="btnRollbackPkgText">Rollback Original JP</span>
+                <span id="btnRollbackPkgText">Orijinal Japoncaya Dön</span>
               </button>
             </div>
           </div>
@@ -1713,14 +1718,14 @@
       <div class="sub-wrap">
         <div class="glass-sheet">
           <div class="sec-bar">
-            <span id="lblNewsSec">Cached In-Game Announcements</span>
-            <span class="sec-bar-right">16 HTML pages</span>
+            <span id="lblNewsSec">Oyun İçi Duyuru Önbelleği (İsteğe Bağlı · EN)</span>
+            <span class="sec-bar-right">16 HTML sayfası</span>
           </div>
           <div class="rows-block">
             <div class="set-row">
               <div>
-                <div id="newsRow1Title" class="set-label">Cache Location</div>
-                <div id="newsRow1Sub" class="set-sub">Local client HTTP announcement cache in AppData\LocalLow</div>
+                <div id="newsRow1Title" class="set-label">Önbellek Konumu</div>
+                <div id="newsRow1Sub" class="set-sub">AppData\LocalLow altındaki yerel oyun içi duyuru önbelleği</div>
               </div>
               <div class="set-right">
                 <span class="pkg-count">HTTPCache\ + Library v3</span>
@@ -1728,17 +1733,17 @@
             </div>
             <div class="set-row">
               <div>
-                <div id="newsRow2Title" class="set-label">Header &amp; Size Sync</div>
-                <div id="newsRow2Sub" class="set-sub">Preserves ETag &amp; Last-Modified while updating BodyLength</div>
+                <div id="newsRow2Title" class="set-label">Başlık ve Boyut Uyumu</div>
+                <div id="newsRow2Sub" class="set-sub">ETag ve Last-Modified değerlerini koruyarak BodyLength günceller</div>
               </div>
               <div class="set-right">
-                <span id="newsRow2Val" class="pkg-state patched_en"><span class="pkg-dot"></span>304 Safe</span>
+                <span id="newsRow2Val" class="pkg-state patched_en"><span class="pkg-dot"></span>304 Uyumlu</span>
               </div>
             </div>
             <div class="set-row">
               <div>
-                <div id="newsRow3Title" class="set-label">Backup &amp; Restore</div>
-                <div id="newsRow3Sub" class="set-sub">Original cache files backed up automatically before patching</div>
+                <div id="newsRow3Title" class="set-label">Yedekleme ve Geri Yükleme</div>
+                <div id="newsRow3Sub" class="set-sub">Orijinal duyuru dosyaları işlemden önce otomatik yedeklenir</div>
               </div>
               <div class="set-right">
                 <span class="pkg-count">_NewsPatchBackup\</span>
@@ -1746,21 +1751,21 @@
             </div>
             <div class="set-row">
               <div>
-                <div id="newsRow4Title" class="set-label">Prerequisite</div>
-                <div id="newsRow4Sub" class="set-sub">Open the in-game News screen once, then close the client before patching</div>
+                <div id="newsRow4Title" class="set-label">Ön Koşul ve Dil</div>
+                <div id="newsRow4Sub" class="set-sub">Oyun içi Duyurular ekranını bir kez açıp oyunu kapatın (sadece İngilizce desteklenir)</div>
               </div>
               <div class="set-right">
-                <span id="newsLangTag" class="pkg-state patched_en"><span class="pkg-dot"></span>English (EN)</span>
+                <span id="newsLangTag" class="pkg-state patched_en"><span class="pkg-dot"></span>İngilizce (EN)</span>
               </div>
             </div>
           </div>
 
           <div class="sheet-footer">
             <div id="newsNote" class="sheet-note">
-              Rollback restores cached announcements automatically if a backup exists.
+              Orijinal JP'ye dön dediğinizde duyuru yedekleri de otomatik geri yüklenir.
             </div>
             <button id="btnNewsPage" class="btn-charcoal" type="button">
-              <span id="btnNewsPageText">Translate News (EN)</span>
+              <span id="btnNewsPageText">Duyuruları Çevir (EN)</span>
             </button>
           </div>
         </div>
@@ -1772,10 +1777,10 @@
       <div class="sub-wrap">
         <div class="glass-sheet">
           <div class="sec-bar">
-            <span id="lblTerm">Execution &amp; Verification Log</span>
+            <span id="lblTerm">İşlem ve Doğrulama Günlüğü</span>
             <div class="sec-bar-right">
-              <button id="btnCopyLog" class="btn-bar-link" type="button">Copy</button>
-              <button id="btnClearLog" class="btn-bar-link" type="button">Clear</button>
+              <button id="btnCopyLog" class="btn-bar-link" type="button">Kopyala</button>
+              <button id="btnClearLog" class="btn-bar-link" type="button">Temizle</button>
             </div>
           </div>
           <div id="termBody" class="log-ledger"></div>
@@ -1809,21 +1814,24 @@
 
 <script>
   const $ = (id) => document.getElementById(id);
+  const DEFAULT_PC_TOTAL = 80497;
+  const DEFAULT_AN_TOTAL = 80026;
   let busy = false;
   let runningProcs = [];
-  let selectedLang = 'en'; // 'en' | 'id'
-  let targetMode = 'pc';   // 'pc' | 'android'
+  let selectedLang = 'en'; // backend base lang
+  let targetMode = 'pc';   // PC-focused Turkish launcher
   let pcFolderValid = false;
   let activeTab = 'home';  // 'home' | 'packages' | 'android' | 'news' | 'log'
   let lastTargets = [];
   let clientVersion = null;
   let updateInfo = null;
-  let lastProgress = { current: 0, total: 79786, stage: '' };
+  let installedCustomCode = 'TR';
+  let lastProgress = { current: 0, total: DEFAULT_PC_TOTAL, stage: '' };
   let androidAdbPath = '';
   let androidDevices = [];
   let androidScan = null;
   let androidInited = false;
-  let lastAnProgress = { current: 0, total: 79315, stage: '' };
+  let lastAnProgress = { current: 0, total: DEFAULT_AN_TOTAL, stage: '' };
   let customPack = null;
   let selectedFontMode = (() => {
     try { return window.localStorage && localStorage.getItem('ruza_pc_font_mode') === 'barlow' ? 'barlow' : 'default'; }
@@ -1833,434 +1841,162 @@
     try { if (window.localStorage) localStorage.setItem('ruza_pc_font_mode', m); } catch (_) {}
   }
 
-  const I18N = {
-    en: {
-      navHome: 'Home', navPackages: 'Files', navAndroid: 'Android', navNews: 'News', navLog: 'Log',
-      crumbs: {
-        packages: 'Packages',
-        android: 'Android (ADB)',
-        news: 'News Cache',
-        log: 'Execution Log'
-      },
-      heroDesc: 'English & Indonesian client localization with exact\u2011size repacking, SHA\u2011256 verification, and safe one\u2011click rollback.',
-      stateScanning: 'Scanning target installation...',
-      stateEnOk: 'English (EN) active · 4/4 packages verified',
-      stateIdOk: 'Indonesian (ID) active · 4/4 packages verified',
-      stateCustomOk: 'Custom Language Pack active · 4/4 packages verified',
-      stateOrig: 'Original JP detected · Ready to patch',
-      stateMixed: 'Partial patch state · Click to inspect',
-      stateInvalid: 'Target folder not detected · Click to configure',
-      verSyncedFmt: (v) => `Client ${v} · Synced`,
-      verMismatchFmt: (v, exp) => `Client ${v} ≠ ${exp} — Patcher update recommended`,
-      lblVerRow: 'Client Version Sync',
-      lblVerSubSynced: (exp) => `Verified for client ${exp}`,
-      lblVerSubMismatch: (reasons) => `${reasons} · Waiting for a patcher update is recommended (install still allowed)`,
-      verBadgeSynced: 'Synced',
-      verBadgeMismatch: 'Mismatch',
-      homeLogTitle: 'Activity Log',
-      homeLogFull: 'Full Log',
-      homeLogShow: 'Show Log',
-      btnCheckUpdate: 'Check Updates',
-      checkingUpdates: 'Checking...',
-      updateBannerFmt: (ver) => `Update available: ${ver} — Click to update`,
-      updateTitle: 'Patcher Update Available',
-      updateBody: (cur, latest, mb) =>
-        `A new version of Ruza-Lang is available on GitHub Releases.\n\nCurrent: ${cur}\nLatest: ${latest} (${mb} MB)\n\nThe updater verifies SHA-256 against official SHA256SUMS.txt before replacing and relaunching automatically.`,
-      updateNow: 'Update Now',
-      openRelease: 'Release Page',
-      later: 'Later',
-      upToDateTitle: 'Up to Date',
-      upToDateBody: (cur) => `You are already running the latest version (${cur}).`,
-      updateErrTitle: 'Update Check Failed',
-      mismatchTitle: 'Client Version Mismatch',
-      mismatchBody: (det, exp, reasons) =>
-        `Detected client: ${det}\nVerified for: ${exp}\n${reasons ? 'Details: ' + reasons + '\n' : ''}\nWaiting for a Ruza-Lang patcher update is recommended so the patch stays in sync after a game update.\n\nYou can still attempt to install the patch now — original backups are saved first, and exact-size verification will abort safely if bundle layouts changed.`,
-      waitUpdate: 'Wait for Update',
-      installAnyway: 'Install Anyway',
-      installedEn: 'Installed: English (EN)',
-      installedId: 'Installed: Bahasa Indonesia (ID)',
-      installedCustom: 'Installed: Custom Language Pack',
-      origReady: 'Original JP — ready to patch.',
-      lblFolder: 'Target Directory',
-      lblFolderRow: 'Installation Folder',
-      lblFolderSub: 'Client executable and asset bundles',
-      lblPackagesSec: 'Client Localization Packages',
-      pkgSummaryRight: '79,787 verified strings',
-      lblNewsSec: 'Cached In-Game Announcements',
-      newsRow1Title: 'Cache Location',
-      newsRow1Sub: 'Local client HTTP announcement cache in AppData\\LocalLow',
-      newsRow2Title: 'Header & Size Sync',
-      newsRow2Sub: 'Preserves ETag & Last-Modified while updating BodyLength',
-      newsRow3Title: 'Backup & Restore',
-      newsRow3Sub: 'Original cache files backed up automatically before patching',
-      newsRow4Title: 'Prerequisite',
-      newsRow4Sub: 'Open the in-game News screen once, then close the client before patching',
-      newsLangTag: 'English (EN)',
-      newsNote: 'Rollback restores cached announcements automatically if a backup exists.',
-      lblTerm: 'Execution & Verification Log',
-      btnAuto: 'Auto-Scan',
-      btnBrowse: 'Browse',
-      btnScan: 'Inspect',
-      procRunPrefix: 'Running: ',
-      procRunSuffix: ' — Close before patching',
-      btnPatch: 'Install Patch (EN)',
-      btnPatchCustom: (code) => `Install Patch (${code})`,
-      btnPatchBlocked: 'Close Game First',
-      btnContribute: 'Contribute',
-      lblCustomRow: 'Custom Language Pack (BYOL)',
-      lblCustomSubDefault: 'Load your own .json language pack (PC & Android) or export starter template',
-      lblCustomSubLoaded: (p) => `${p.name} (${p.code}) · Base: ${p.base.toUpperCase()} · ${fmt(p.total_count)} overrides (${p.file_name})`,
-      customBuiltIn: 'Built-in',
-      btnTemplate: 'Template',
-      btnLoadCustom: 'Load JSON',
-      btnClearCustom: 'Clear',
-      heroCustomFmt: (p) => `Custom Pack: ${p.name} (${p.code}) · ${fmt(p.total_count)} overrides`,
-      chkBarlowLabel: 'Compact font (PC Only)',
-      fontTipTitle: 'What is Compact Font?',
-      fontTipHtml: '<li>Uses a cleaner, slightly slimmer font (<b>Barlow Semi Condensed</b>) so translated text fits menus and buttons better with less cut-off or awkward wrapping.</li><li><b>Optional &amp; PC only</b> — check or uncheck it, then click <b>Install Patch</b> to switch between Compact and Default anytime.</li><li><b>100% safe &amp; reversible</b> — Japanese text stays normal (no missing boxes), and <b>Rollback JP</b> automatically restores the original font.</li>',
-      btnNews: 'Translate News (EN)',
-      btnRollbackShort: 'Rollback JP',
-      btnRollbackFull: 'Rollback Original JP',
-      sheetNote: 'Backups saved in <code>_ENPatchBackup\\</code> &middot; Exact byte sizes &middot; SHA-256 verified',
-      copyLog: 'Copy',
-      clearLog: 'Clear',
-      copied: 'Copied execution log to clipboard.',
-      blockedTitle: 'Close Running Process First',
-      blockedPatch: 'Target process is currently running!\n\nPlease close these processes before patching:\n',
-      blockedNews: 'Target process is currently running!\n\nPlease close these processes before translating news:\n',
-      blockedRollback: 'Target process is currently running!\n\nPlease close these processes before rollback:\n',
-      rollbackTitle: 'Confirm Rollback to Original JP',
-      rollbackBody: 'Restore all 4 target files (and cached News if backed up) back to Original JP?\n\nSHA-256 hashes will be verified automatically after restore.',
-      cancel: 'Cancel',
-      confirmRollback: 'Yes, Rollback Now',
-      ok: 'OK',
-      validFolder: 'Valid target installation',
-      invalidFolder: 'Target executable not found',
-      bakYes: 'Backup OK',
-      bakNo: 'No Backup',
-      badges: { patched_en: 'English OK', patched_id: 'Indo OK', patched_custom: 'Custom OK', original: 'Original JP', modified: 'Modified', missing: 'Missing' },
-      lblAnDeviceSec: 'Android Device (ADB)',
-      anAdbNotFound: 'ADB not found — click ADB',
-      lblAnDevRow: 'Connected Device',
-      lblAnDevSub: 'USB Debugging phone or BlueStacks emulator (no root required)',
-      anNoDevice: 'No device detected',
-      btnAnScan: 'Scan',
-      btnAnBrowseAdb: 'ADB',
-      lblAnVerRow: 'Android Client Sync',
-      lblAnVerSubSynced: (exp) => `Verified for Android ${exp} · Exact-size · No APK re-sign`,
-      lblAnVerSubMismatch: (reasons) => `${reasons}`,
-      anRunningBadge: 'App Running',
-      anNotInstalled: 'Not Installed',
-      lblAnPkgSec: 'Android Localization Packages',
-      anPkgSummaryRight: '79,316 verified strings (99.4%)',
-      anNewsRowName: 'Cached News',
-      anNewsRowSub: 'BestHTTP HTTPCache & Library v3 (open in-game News once)',
-      anNewsReady: 'Cache Ready',
-      anNewsEmpty: 'Open News Once',
-      anSheetNote: 'Original backups saved in <code>%LOCALAPPDATA%\\RuzaLang\\AndroidBackups\\</code>',
-      btnAnRollback: 'Rollback JP',
-      btnAnNews: 'News (EN)',
-      btnAnPatch: 'Install Patch (EN)',
-      anIdleStage: 'Click Scan to inspect connected Android device via ADB.',
-      anReadyOrig: 'Android Original JP — ready to patch via ADB.',
-      anInstalledEn: 'Android Installed: English (EN)',
-      anInstalledId: 'Android Installed: Bahasa Indonesia (ID)',
-      anInstalledCustom: 'Android Installed: Custom Language Pack',
-      anBlockedTitle: 'Close Android Client First',
-      anBlockedBody: (pids) => `The Android client is currently running on the device (PID ${pids}).\n\nPlease force-close or swipe away the app on Android/BlueStacks before patching or rollback.`,
-      anRollbackTitle: 'Confirm Android Rollback to Original JP',
-      anRollbackBody: (serial) => `Restore Android bundles (and cached News if backed up) on ${serial} back to Original JP?\n\nRemote SHA-256 hashes will be verified automatically after transfer.`,
-      btnAnGuide: 'ADB Guide',
-      modePcLbl: 'PC',
-      modeAnLbl: 'Android',
-      pcMissingTitle: 'PC Client Not Found',
-      pcMissingBody: 'The PC client folder has not been detected yet.\n\nClick Browse Folder to pick your PC installation directory, run Auto-Scan, or switch to Android mode if you want to patch a phone/emulator.',
-      btnBrowseFolder: 'Browse Folder',
-      btnSwitchToAndroid: 'Switch to Android',
-      btnSwitchToPc: 'Switch to PC',
-      btnSwitchDevice: 'Choose Device',
-      btnScanAgain: 'Scan Again',
-      btnOpenGuide: 'ADB Connect Guide',
-      btnBrowseAdb: 'Browse adb.exe',
-      btnDlTools: 'Download Platform-Tools',
-      btnClose: 'Close',
-      btnConnectIp: 'Connect IP',
-      anAdbMissingTitle: 'ADB Tool Not Found',
-      anAdbMissingBody: 'Could not find adb.exe or emulator ADB (BlueStacks / LDPlayer / MuMu) on this PC.\n\nOpen the ADB Connect Guide to download official Google Platform-Tools (unzip adb.exe next to RuzaLangPatcher.exe), or click Browse adb.exe.',
-      anNoDevTitle: 'No Android Device Detected',
-      anNoDevBody: 'No Android phone or emulator is currently connected over ADB.\n\nConnect your phone with USB Debugging enabled (or start BlueStacks with ADB enabled), then click Scan Again.',
-      anUnauthTitle: 'Allow USB Debugging on Device',
-      anUnauthBody: (serial) => `Device ${serial} is connected but unauthorized/offline.\n\nUnlock your Android phone screen, tap "Allow" on the USB Debugging prompt, then click Scan Again.`,
-      anNotInstTitle: 'Android Client Not Installed',
-      anNotInstBody: (dev) => `The target Android client was not found on ${dev}.\n\nInstall the game on this device (or select another connected device in the Android tab), finish downloading the in-game data, then click Scan Again.`,
-      anDataMissTitle: 'In-Game Data Not Downloaded',
-      anDataMissBody: (dev) => `The game is installed on ${dev}, but its external asset bundles (.res) are missing.\n\nLaunch the game once on Android, finish downloading the in-game resource data, close the game completely, then click Scan Again.`,
-      heroAnScanning: 'Scanning Android device via ADB...',
-      heroAnAdbMiss: 'Android ADB not found · Click to set up',
-      heroAnNoDev: 'No Android device detected · Click to connect',
-      heroAnUnauth: (s) => `Device ${s} unauthorized · Allow USB prompt`,
-      heroAnNotInst: (m) => `Android client not installed on ${m}`,
-      heroAnDataMiss: (m) => `In-game data missing on ${m} · Download first`,
-      heroAnRunning: (pids) => `Android client running (PID ${pids}) · Close first`,
-      heroAnEnOk: 'Android English (EN) active · 2/2 bundles verified',
-      heroAnIdOk: 'Android Indonesian (ID) active · 2/2 bundles verified',
-      heroAnCustomOk: 'Android Custom Pack active · 2/2 bundles verified',
-      heroAnOrig: 'Android Original JP detected · Ready to patch',
-      heroAnMixed: 'Android partial state · Click to inspect',
-      dockPcMissing: 'PC folder not found — click to browse',
-      dockAnAdbMiss: 'ADB not found — click for guide',
-      dockAnNoDev: 'No Android device — click to connect',
-      stagePcMissing: 'PC client not detected — browse folder or run Auto-Scan.',
-      stageAnNoDev: 'Connect Android phone (USB/Wi-Fi) or emulator via ADB.',
-      stageAnNotInst: 'Android client not installed on selected device.',
-      anVerSyncedFmt: (v) => `Android ${v} · Synced`,
-      anVerMismatchFmt: (v, exp) => `Android ${v} ≠ ${exp} — Patcher update recommended`,
-      guideTitle: 'How to Connect Android via ADB',
-      guideHtml: `
-        <div class="guide-card">
-          <div class="guide-card-title">1. Real Android Phone via USB Cable (Recommended)</div>
-          <ol>
-            <li>On your phone, open <b>Settings &rarr; About Phone</b> and tap <b>Build Number</b> 7 times to unlock Developer Options.</li>
-            <li>Open <b>Settings &rarr; System &rarr; Developer Options</b> and turn ON <b>USB Debugging</b>.</li>
-            <li>Connect your phone to this PC with a data USB cable, unlock the screen, and tap <b>Allow</b> on the USB Debugging popup.</li>
-            <li>Close the game completely on your phone, then click <b>Scan</b>.</li>
-          </ol>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">2. Real Android Phone via Wi-Fi (Android 11+ Wireless Debugging)</div>
-          <p>In <b>Developer Options &rarr; Wireless Debugging</b>, enable it, pair with this PC once (or connect via USB first), then enter the device <code>IP:Port</code> shown on screen:</p>
-          <div class="guide-ip-row">
-            <input id="guideIpInput" class="path-field" type="text" placeholder="192.168.1.25:41235 or 127.0.0.1:5555" />
-            <button id="btnGuideConnectIp" class="btn-charcoal" type="button" style="height:30px;padding:0 14px;font-size:11.5px;">Connect IP</button>
-          </div>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">3. Windows Android Emulators (BlueStacks / LDPlayer / MuMu)</div>
-          <p>Enable <b>Android Debug Bridge (ADB)</b> in emulator Settings (BlueStacks: <i>Settings &rarr; Advanced &rarr; ADB ON</i>), close the game inside the emulator, then click <b>Scan</b>.</p>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">4. No <code>adb.exe</code> on PC yet?</div>
-          <p>Click <b>Download Platform-Tools</b> below, extract <code>adb.exe</code> + DLLs right next to <code>RuzaLangPatcher.exe</code> (or click <b>Browse adb.exe</b>). Zero root &amp; zero APK re-signing needed.</p>
-        </div>`
+  const TARGET_LABELS = {
+    vstring: {
+      name: 'Oyun İçi Metinler (VStringPool)',
+      subtitle: 'Hikâye, görevler, beceriler, Kibo ve ayarlar'
     },
-    id: {
-      navHome: 'Utama', navPackages: 'Paket', navAndroid: 'Android', navNews: 'Berita', navLog: 'Log',
-      crumbs: {
-        packages: 'Paket Klien',
-        android: 'Android (ADB)',
-        news: 'Cache Berita',
-        log: 'Log Eksekusi'
-      },
-      heroDesc: 'Lokalisasi klien Inggris & Indonesia dengan repacking ukuran byte identik, verifikasi SHA\u2011256, dan rollback sekali klik.',
-      stateScanning: 'Memindai folder target...',
-      stateEnOk: 'Bahasa Inggris (EN) aktif · 4/4 paket terverifikasi',
-      stateIdOk: 'Bahasa Indonesia (ID) aktif · 4/4 paket terverifikasi',
-      stateCustomOk: 'Paket Bahasa Kustom aktif · 4/4 paket terverifikasi',
-      stateOrig: 'Original JP terdeteksi · Siap dipasang',
-      stateMixed: 'Status patch campuran · Klik untuk cek',
-      stateInvalid: 'Folder target belum terdeteksi · Klik untuk atur',
-      verSyncedFmt: (v) => `Klien ${v} · Sinkron`,
-      verMismatchFmt: (v, exp) => `Klien ${v} ≠ ${exp} — Disarankan tunggu update patcher`,
-      lblVerRow: 'Sinkronisasi Versi Klien',
-      lblVerSubSynced: (exp) => `Terverifikasi untuk klien ${exp}`,
-      lblVerSubMismatch: (reasons) => `${reasons} · Disarankan tunggu update patcher (tetap bisa dicoba pasang)`,
-      verBadgeSynced: 'Sinkron',
-      verBadgeMismatch: 'Tidak Cocok',
-      homeLogTitle: 'Log Aktivitas',
-      homeLogFull: 'Log Penuh',
-      homeLogShow: 'Tampilkan Log',
-      btnCheckUpdate: 'Cek Update',
-      checkingUpdates: 'Mengecek...',
-      updateBannerFmt: (ver) => `Update tersedia: ${ver} — Klik untuk update`,
-      updateTitle: 'Update Patcher Tersedia',
-      updateBody: (cur, latest, mb) =>
-        `Versi baru Ruza-Lang sudah tersedia di GitHub Releases.\n\nSaat ini: ${cur}\nTerbaru: ${latest} (${mb} MB)\n\nAuto-updater akan memverifikasi SHA-256 dari SHA256SUMS.txt resmi sebelum mengganti file & membuka ulang otomatis.`,
-      updateNow: 'Update Sekarang',
-      openRelease: 'Halaman Release',
-      later: 'Nanti',
-      upToDateTitle: 'Sudah Versi Terbaru',
-      upToDateBody: (cur) => `Kamu sudah menggunakan versi terbaru (${cur}).`,
-      updateErrTitle: 'Gagal Cek Update',
-      mismatchTitle: 'Versi Klien Tidak Cocok',
-      mismatchBody: (det, exp, reasons) =>
-        `Versi terdeteksi: ${det}\nTerverifikasi untuk: ${exp}\n${reasons ? 'Detail: ' + reasons + '\n' : ''}\nDisarankan menunggu update patcher Ruza-Lang agar tetap sinkron setelah update game.\n\nKamu tetap bisa mencoba pasang patch sekarang — backup file asli otomatis disimpan dulu dan verifikasi ukuran/integrity tetap berjalan.`,
-      waitUpdate: 'Tunggu Update',
-      installAnyway: 'Tetap Pasang',
-      installedEn: 'Terpasang: Bahasa Inggris (EN)',
-      installedId: 'Terpasang: Bahasa Indonesia (ID)',
-      installedCustom: 'Terpasang: Paket Bahasa Kustom',
-      origReady: 'Original JP — siap dipasang.',
-      lblFolder: 'Folder Target',
-      lblFolderRow: 'Direktori Instalasi',
-      lblFolderSub: 'Executable klien dan paket aset',
-      lblPackagesSec: 'Paket Lokalisasi Klien',
-      pkgSummaryRight: '79.787 string terverifikasi',
-      lblNewsSec: 'Cache Pengumuman In-Game',
-      newsRow1Title: 'Lokasi Cache',
-      newsRow1Sub: 'Cache pengumuman HTTP lokal di AppData\\LocalLow',
-      newsRow2Title: 'Sinkron Header & Ukuran',
-      newsRow2Sub: 'Menjaga ETag & Last-Modified sambil menyinkronkan BodyLength',
-      newsRow3Title: 'Backup & Restore',
-      newsRow3Sub: 'File cache asli otomatis di-backup sebelum pemasangan',
-      newsRow4Title: 'Syarat Awal',
-      newsRow4Sub: 'Buka menu Berita di dalam game minimal sekali, lalu tutup game sebelum patch',
-      newsLangTag: 'Bahasa Indonesia (ID)',
-      newsNote: 'Rollback otomatis mengembalikan cache berita jika backup tersedia.',
-      lblTerm: 'Log Eksekusi & Verifikasi',
-      btnAuto: 'Scan Otomatis',
-      btnBrowse: 'Pilih',
-      btnScan: 'Cek Status',
-      procRunPrefix: 'Berjalan: ',
-      procRunSuffix: ' — Tutup dulu sebelum patch',
-      btnPatch: 'Pasang Patch (ID)',
-      btnPatchCustom: (code) => `Pasang Patch (${code})`,
-      btnPatchBlocked: 'Tutup Game Dulu',
-      btnContribute: 'Kontribusi',
-      lblCustomRow: 'Paket Bahasa Kustom (BYOL)',
-      lblCustomSubDefault: 'Muat file bahasa .json sendiri (PC & Android) atau ekspor template awal',
-      lblCustomSubLoaded: (p) => `${p.name} (${p.code}) · Basis: ${p.base.toUpperCase()} · ${fmt(p.total_count)} string (${p.file_name})`,
-      customBuiltIn: 'Bawaan',
-      btnTemplate: 'Template',
-      btnLoadCustom: 'Muat JSON',
-      btnClearCustom: 'Hapus',
-      chkBarlowLabel: 'Compact font (PC Only)',
-      fontTipTitle: 'Apa itu Compact Font?',
-      fontTipHtml: '<li>Memakai font yang lebih rapi dan sedikit lebih ramping (<b>Barlow Semi Condensed</b>) supaya teks terjemahan lebih pas di tombol dan menu tanpa gampang kepotong.</li><li><b>Opsional &amp; khusus PC</b> — cukup centang atau lepas centang, lalu klik <b>Pasang Patch</b> untuk mengaktifkan atau kembali ke font asli kapan saja.</li><li><b>100% aman</b> — huruf Jepang tetap tampil normal (tidak jadi kotak), dan tombol <b>Rollback JP</b> otomatis mengembalikan font bawaan.</li>',
-      heroCustomFmt: (p) => `Paket Kustom: ${p.name} (${p.code}) · ${fmt(p.total_count)} string`,
-      btnNews: 'Translate News (ID)',
-      btnRollbackShort: 'Rollback JP',
-      btnRollbackFull: 'Rollback Original JP',
-      sheetNote: 'Backup otomatis di <code>_ENPatchBackup\\</code> &middot; Ukuran identik &middot; Verifikasi SHA-256',
-      copyLog: 'Salin',
-      clearLog: 'Bersihkan',
-      copied: 'Log eksekusi disalin ke clipboard.',
-      blockedTitle: 'Tutup Proses Target Dulu',
-      blockedPatch: 'Proses target masih berjalan!\n\nHarap tutup dulu proses berikut sebelum install patch:\n',
-      blockedNews: 'Proses target masih berjalan!\n\nHarap tutup dulu proses berikut sebelum translate news:\n',
-      blockedRollback: 'Proses target masih berjalan!\n\nHarap tutup dulu proses berikut sebelum rollback:\n',
-      rollbackTitle: 'Konfirmasi Rollback ke Original JP',
-      rollbackBody: 'Kembalikan semua 4 file target (dan cache News jika ada backup) ke Original JP?\n\nHash SHA-256 tiap file akan diverifikasi otomatis setelah restore.',
-      cancel: 'Batal',
-      confirmRollback: 'Ya, Rollback Sekarang',
-      ok: 'Mengerti',
-      validFolder: 'Folder instalasi valid',
-      invalidFolder: 'Executable target tidak ditemukan',
-      bakYes: 'Backup Siap',
-      bakNo: 'Belum Backup',
-      badges: { patched_en: 'English OK', patched_id: 'Indo OK', patched_custom: 'Custom OK', original: 'Original JP', modified: 'Modifikasi', missing: 'Hilang' },
-      lblAnDeviceSec: 'Perangkat Android (ADB)',
-      anAdbNotFound: 'ADB tidak ditemukan — klik ADB',
-      lblAnDevRow: 'Perangkat Terhubung',
-      lblAnDevSub: 'HP USB Debugging atau emulator BlueStacks (tanpa root)',
-      anNoDevice: 'Perangkat belum terdeteksi',
-      btnAnScan: 'Scan',
-      btnAnBrowseAdb: 'ADB',
-      lblAnVerRow: 'Sinkronisasi Klien Android',
-      lblAnVerSubSynced: (exp) => `Terverifikasi untuk Android ${exp} · Ukuran identik · Tanpa re-sign APK`,
-      lblAnVerSubMismatch: (reasons) => `${reasons}`,
-      anRunningBadge: 'Game Berjalan',
-      anNotInstalled: 'Belum Terpasang',
-      lblAnPkgSec: 'Paket Lokalisasi Android',
-      anPkgSummaryRight: '79.316 string terverifikasi (99,4%)',
-      anNewsRowName: 'Cache Berita',
-      anNewsRowSub: 'BestHTTP HTTPCache & Library v3 (buka menu Berita di game dulu)',
-      anNewsReady: 'Cache Siap',
-      anNewsEmpty: 'Buka Berita Dulu',
-      anSheetNote: 'Backup asli tersimpan di <code>%LOCALAPPDATA%\\RuzaLang\\AndroidBackups\\</code>',
-      btnAnRollback: 'Rollback JP',
-      btnAnNews: 'Berita (ID)',
-      btnAnPatch: 'Pasang Patch (ID)',
-      anIdleStage: 'Klik Scan untuk memeriksa perangkat Android lewat ADB.',
-      anReadyOrig: 'Android Original JP — siap dipasang via ADB.',
-      anInstalledEn: 'Android Terpasang: Bahasa Inggris (EN)',
-      anInstalledId: 'Android Terpasang: Bahasa Indonesia (ID)',
-      anInstalledCustom: 'Android Terpasang: Paket Bahasa Kustom',
-      anBlockedTitle: 'Tutup Game di Android Dulu',
-      anBlockedBody: (pids) => `Aplikasi klien masih berjalan di perangkat Android (PID ${pids}).\n\nHarap tutup dulu game di Android/BlueStacks sebelum patch atau rollback.`,
-      anRollbackTitle: 'Konfirmasi Rollback Android ke Original JP',
-      anRollbackBody: (serial) => `Kembalikan semua bundle Android (dan cache News jika ada backup) di ${serial} ke Original JP?\n\nHash SHA-256 di perangkat akan diverifikasi otomatis setelah transfer.`,
-      btnAnGuide: 'Panduan ADB',
-      modePcLbl: 'PC',
-      modeAnLbl: 'Android',
-      pcMissingTitle: 'Klien PC Belum Terdeteksi',
-      pcMissingBody: 'Folder instalasi klien PC belum ditemukan.\n\nKlik Pilih Folder untuk mencari direktori game PC secara manual, jalankan Scan Otomatis, atau pindah ke mode Android jika ingin patch HP/emulator.',
-      btnBrowseFolder: 'Pilih Folder',
-      btnSwitchToAndroid: 'Pindah ke Android',
-      btnSwitchToPc: 'Pindah ke PC',
-      btnSwitchDevice: 'Pilih Perangkat',
-      btnScanAgain: 'Scan Ulang',
-      btnOpenGuide: 'Panduan Konek ADB',
-      btnBrowseAdb: 'Pilih adb.exe',
-      btnDlTools: 'Unduh Platform-Tools',
-      btnClose: 'Tutup',
-      btnConnectIp: 'Konek IP',
-      anAdbMissingTitle: 'ADB Tidak Ditemukan',
-      anAdbMissingBody: 'File adb.exe atau ADB emulator (BlueStacks / LDPlayer / MuMu) tidak ditemukan di PC ini.\n\nBuka Panduan Konek ADB untuk mengunduh Google Platform-Tools resmi (ekstrak adb.exe di sebelah RuzaLangPatcher.exe), atau klik Pilih adb.exe.',
-      anNoDevTitle: 'Perangkat Android Belum Terdeteksi',
-      anNoDevBody: 'Belum ada HP Android atau emulator yang terhubung lewat ADB.\n\nHubungkan HP dengan USB Debugging aktif (atau buka BlueStacks dengan ADB ON), lalu klik Scan Ulang.',
-      anUnauthTitle: 'Izinkan USB Debugging di HP',
-      anUnauthBody: (serial) => `Perangkat ${serial} terdeteksi tetapi belum diizinkan (unauthorized/offline).\n\nBuka kunci layar HP Android, tekan "Izinkan / Allow" pada popup USB Debugging, lalu klik Scan Ulang.`,
-      anNotInstTitle: 'Game Android Belum Terpasang',
-      anNotInstBody: (dev) => `Klien Android target belum terpasang di ${dev}.\n\nInstall game-nya di perangkat ini (atau pilih perangkat lain di tab Android), selesaikan download data di dalam game, lalu klik Scan Ulang.`,
-      anDataMissTitle: 'Data In-Game Belum Selesai Diunduh',
-      anDataMissBody: (dev) => `Game sudah terpasang di ${dev}, tetapi file bundle aset (.res) belum lengkap.\n\nBuka game sekali di Android sampai selesai download data tambahan, tutup game sepenuhnya, lalu klik Scan Ulang.`,
-      heroAnScanning: 'Memindai perangkat Android lewat ADB...',
-      heroAnAdbMiss: 'ADB belum ditemukan · Klik untuk panduan',
-      heroAnNoDev: 'Perangkat Android belum terhubung · Klik untuk konek',
-      heroAnUnauth: (s) => `Perangkat ${s} belum diizinkan · Tekan Allow di HP`,
-      heroAnNotInst: (m) => `Game Android belum terpasang di ${m}`,
-      heroAnDataMiss: (m) => `Data in-game belum lengkap di ${m}`,
-      heroAnRunning: (pids) => `Game Android sedang berjalan (PID ${pids}) · Tutup dulu`,
-      heroAnEnOk: 'Android Bahasa Inggris (EN) aktif · 2/2 bundle terverifikasi',
-      heroAnIdOk: 'Android Bahasa Indonesia (ID) aktif · 2/2 bundle terverifikasi',
-      heroAnCustomOk: 'Android Paket Kustom aktif · 2/2 bundle terverifikasi',
-      heroAnOrig: 'Android Original JP terdeteksi · Siap dipasang',
-      heroAnMixed: 'Status Android campuran · Klik untuk cek',
-      dockPcMissing: 'Folder PC belum ketemu — klik pilih',
-      dockAnAdbMiss: 'ADB belum ketemu — klik panduan',
-      dockAnNoDev: 'Android belum terhubung — klik panduan',
-      stagePcMissing: 'Klien PC belum ditemukan — pilih folder atau Scan Otomatis.',
-      stageAnNoDev: 'Hubungkan HP Android (USB/Wi-Fi) atau emulator lewat ADB.',
-      stageAnNotInst: 'Game Android belum terpasang di perangkat terpilih.',
-      anVerSyncedFmt: (v) => `Android ${v} · Sinkron`,
-      anVerMismatchFmt: (v, exp) => `Android ${v} ≠ ${exp} — Disarankan tunggu update patcher`,
-      guideTitle: 'Cara Menghubungkan Android via ADB',
-      guideHtml: `
-        <div class="guide-card">
-          <div class="guide-card-title">1. HP Android Asli via Kabel USB (Disarankan)</div>
-          <ol>
-            <li>Di HP, buka <b>Pengaturan &rarr; Tentang Ponsel</b> lalu ketuk <b>Nomor Build (Build Number)</b> 7 kali sampai Opsi Pengembang aktif.</li>
-            <li>Buka <b>Pengaturan &rarr; Sistem &rarr; Opsi Pengembang</b> lalu aktifkan <b>USB Debugging</b>.</li>
-            <li>Colok HP ke PC pakai kabel USB data, buka layar HP, lalu tekan <b>Izinkan (Allow)</b> pada popup USB Debugging.</li>
-            <li>Pastikan game di HP sudah ditutup total, lalu klik <b>Scan</b>.</li>
-          </ol>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">2. HP Android Asli via Wi-Fi (Android 11+ Wireless Debugging)</div>
-          <p>Aktifkan <b>Opsi Pengembang &rarr; Wireless Debugging</b> (pairing dulu sekali ke PC atau lewat USB), lalu masukkan <code>IP:Port</code> yang tampil di HP:</p>
-          <div class="guide-ip-row">
-            <input id="guideIpInput" class="path-field" type="text" placeholder="192.168.1.25:41235 atau 127.0.0.1:5555" />
-            <button id="btnGuideConnectIp" class="btn-charcoal" type="button" style="height:30px;padding:0 14px;font-size:11.5px;">Konek IP</button>
-          </div>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">3. Emulator Android di PC (BlueStacks / LDPlayer / MuMu)</div>
-          <p>Aktifkan <b>Android Debug Bridge (ADB)</b> di pengaturan emulator (BlueStacks: <i>Settings &rarr; Advanced &rarr; ADB ON</i>), tutup game di emulator, lalu klik <b>Scan</b>.</p>
-        </div>
-        <div class="guide-card">
-          <div class="guide-card-title">4. Belum punya <code>adb.exe</code> di PC?</div>
-          <p>Klik <b>Unduh Platform-Tools</b> di bawah, ekstrak <code>adb.exe</code> + DLL di sebelah <code>RuzaLangPatcher.exe</code> (atau klik <b>Pilih adb.exe</b>). Tanpa root &amp; tanpa re-sign APK.</p>
-        </div>`
+    static_ui: {
+      name: 'Arayüz Metinleri (Static UI)',
+      subtitle: 'Menü butonları, başlıklar ve sabit bildirimler'
+    },
+    static_pkg: {
+      name: 'Açılış ve Güncelleyici (StaticPackage)',
+      subtitle: 'Başlangıç ve yama indirme ekranı mesajları'
+    },
+    resources: {
+      name: 'Sistem Kaynakları (resources.assets)',
+      subtitle: 'Yedek başlangıç ve SDK metinleri'
     }
   };
 
-  function t() { return I18N[selectedLang]; }
+  const TR = {
+    navHome: 'Ana Sayfa', navPackages: 'Dosyalar', navAndroid: 'Android', navNews: 'Duyuru', navLog: 'Günlük',
+    crumbs: {
+      packages: 'Dosyalar ve Paketler',
+      android: 'Android (ADB)',
+      news: 'Duyuru Önbelleği',
+      log: 'İşlem Günlüğü'
+    },
+    heroDesc: 'Oyun dosyalarını birebir bayt boyutu ve SHA\u2011256 doğrulamasıyla Türkçeleştirir; tek tıkla orijinal Japoncaya geri dönebilirsiniz.',
+    stateScanning: 'Oyun klasörü taranıyor...',
+    stateEnOk: 'İngilizce (EN) aktif · 4/4 paket doğrulandı',
+    stateIdOk: 'Endonezce (ID) aktif · 4/4 paket doğrulandı',
+    stateTrOk: 'Türkçe (TR) aktif · 4/4 paket doğrulandı',
+    stateCustomOk: (code) => `Özel Dil Paketi (${code}) aktif · 4/4 paket doğrulandı`,
+    stateOrig: 'Orijinal Japonca algılandı · Kuruluma hazır',
+    statePartialUpdate: 'Kısmi yama (oyun güncellenmiş olabilir) · Tekrar kurun',
+    stateMixed: 'Karışık yama durumu · İncelemek için tıklayın',
+    stateInvalid: 'Oyun klasörü bulunamadı · Seçmek için tıklayın',
+    verSyncedFmt: (v) => `İstemci ${v} · Uyumlu`,
+    verMismatchFmt: (v, exp) => `İstemci ${v} ≠ ${exp} — Oyun güncellenmiş`,
+    lblVerRow: 'İstemci Sürüm Uyumu',
+    lblVerSubSynced: (exp) => `${exp} için doğrulandı`,
+    lblVerSubMismatch: (reasons) => `${reasons} · Yine de kurulum denenebilir (önce yedek alınır)`,
+    verBadgeSynced: 'Uyumlu',
+    verBadgeMismatch: 'Farklı Sürüm',
+    homeLogTitle: 'İşlem Günlüğü',
+    homeLogFull: 'Tam Günlük',
+    homeLogShow: 'Günlüğü Göster',
+    mismatchTitle: 'İstemci Sürümü Farklı',
+    mismatchBody: (det, exp, reasons) =>
+      `Algılanan istemci: ${det}\nDoğrulanan sürüm: ${exp}\n${reasons ? 'Ayrıntı: ' + reasons + '\n' : ''}\nOyuna yeni bir güncelleme gelmiş olabilir. Yama motoru mevcut metinleri hash eşleştirerek uygulamayı deneyebilir; işlem öncesi orijinal yedek alınır ve boyut/bütünlük doğrulaması başarısız olursa dosya değiştirilmez.`,
+    waitUpdate: 'Vazgeç',
+    installAnyway: 'Yine de Kur',
+    installedEn: 'Kurulu: İngilizce (EN)',
+    installedId: 'Kurulu: Endonezce (ID)',
+    installedTr: 'Kurulu: Türkçe (TR) — %100 doğrulandı',
+    installedCustom: (code) => `Kurulu: Özel Paket (${code})`,
+    partialReady: 'Kısmi yama algılandı — tamamlamak için Türkçe Yamayı Kur butonuna tıklayın.',
+    origReady: 'Orijinal Japonca — Türkçe yama kurulumuna hazır.',
+    lblFolder: 'Hedef Oyun Klasörü',
+    lblFolderRow: 'Kurulum Klasörü',
+    lblFolderSub: 'AzurPromiliaJP.exe dosyasının bulunduğu AZUPRO_JP klasörü',
+    lblPackagesSec: 'Oyun Dil Paketleri',
+    pkgSummaryRight: (n) => `${fmt(n)} doğrulanmış dize`,
+    lblNewsSec: 'Oyun İçi Duyuru Önbelleği (İsteğe Bağlı · EN)',
+    newsRow1Title: 'Önbellek Konumu',
+    newsRow1Sub: 'AppData\\LocalLow altındaki yerel oyun içi duyuru önbelleği',
+    newsRow2Title: 'Başlık ve Boyut Uyumu',
+    newsRow2Sub: 'ETag ve Last-Modified değerlerini koruyarak BodyLength günceller',
+    newsRow3Title: 'Yedekleme ve Geri Yükleme',
+    newsRow3Sub: 'Orijinal duyuru dosyaları işlemden önce otomatik yedeklenir',
+    newsRow4Title: 'Ön Koşul ve Dil',
+    newsRow4Sub: 'Oyun içi Duyurular ekranını bir kez açıp oyunu kapatın (sadece İngilizce desteklenir)',
+    newsLangTag: 'İngilizce (EN)',
+    newsNote: 'Orijinal JP\'ye dön dediğinizde duyuru yedekleri de otomatik geri yüklenir.',
+    lblTerm: 'İşlem ve Doğrulama Günlüğü',
+    btnAuto: 'Otomatik Bul',
+    btnBrowse: 'Gözat',
+    btnScan: 'Tara',
+    procRunPrefix: 'Çalışıyor: ',
+    procRunSuffix: ' — İşlemden önce kapatın',
+    btnPatch: 'Türkçe Yamayı Kur',
+    btnPatchCustom: (code) => `Özel Paketi Kur (${code})`,
+    btnPatchBlocked: 'Önce Oyunu Kapatın',
+    lblCustomRow: 'Dil Paketi',
+    lblCustomSubDefault: 'Gömülü Türkçe paket (80.139 kayıt · r3386147) — isterseniz harici .json yükleyebilirsiniz',
+    lblCustomSubLoaded: (p) => `${p.name} (${p.code}) · Taban: ${p.base.toUpperCase()} · ${fmt(p.total_count)} kayıt (${p.file_name})`,
+    customBuiltIn: 'Gömülü TR',
+    btnTemplate: 'Şablon',
+    btnLoadCustom: 'JSON Yükle',
+    btnClearCustom: 'Kaldır',
+    heroCustomFmt: (p) => `Özel Paket: ${p.name} (${p.code}) · ${fmt(p.total_count)} kayıt`,
+    chkBarlowLabel: 'Kompakt yazı tipi (Barlow)',
+    fontTipTitle: 'Kompakt Yazı Tipi Nedir?',
+    fontTipHtml: '<li>Daha sade ve hafif dar bir yazı tipi (<b>Barlow Semi Condensed</b>) kullanır; Türkçe metinler butonlara ve menülere taşmadan daha rahat sığar.</li><li><b>İsteğe bağlıdır</b> — kutucuğu işaretleyip veya kaldırıp <b>Türkçe Yamayı Kur</b> butonuna basarak istediğiniz zaman değiştirebilirsiniz.</li><li><b>%100 güvenli ve geri alınabilir</b> — Japonca karakterler bozulmaz ve <b>Orijinal JP\'ye Dön</b> orijinal yazı tipini otomatik geri yükler.</li>',
+    btnNews: 'Duyuruları Çevir (EN)',
+    btnRollbackShort: 'Orijinal JP\'ye Dön',
+    btnRollbackFull: 'Orijinal Japoncaya Dön',
+    sheetNote: 'Yedekler <code>_ENPatchBackup\\</code> klasöründe saklanır &middot; Birebir boyut &middot; SHA-256 doğrulamalı',
+    copyLog: 'Kopyala',
+    clearLog: 'Temizle',
+    copied: 'İşlem günlüğü panoya kopyalandı.',
+    blockedTitle: 'Önce Oyunu veya Başlatıcıyı Kapatın',
+    blockedPatch: 'Oyun veya başlatıcı şu an çalışıyor!\n\nYama kurmadan önce lütfen şu işlemleri kapatın:\n',
+    blockedNews: 'Oyun veya başlatıcı şu an çalışıyor!\n\nDuyuruları çevirmeden önce lütfen şu işlemleri kapatın:\n',
+    blockedRollback: 'Oyun veya başlatıcı şu an çalışıyor!\n\nOrijinale dönmeden önce lütfen şu işlemleri kapatın:\n',
+    rollbackTitle: 'Orijinal Japoncaya Dönüş Onayı',
+    rollbackBody: '4 oyun dosyasının tamamı (ve yedeği varsa duyuru önbelleği) orijinal Japonca haline geri yüklensin mi?\n\nGeri yükleme sonrası SHA-256 doğrulaması otomatik yapılır.',
+    cancel: 'Vazgeç',
+    confirmRollback: 'Evet, Orijinale Dön',
+    ok: 'Tamam',
+    validFolder: 'Geçerli oyun kurulumu',
+    invalidFolder: 'AzurPromiliaJP.exe bulunamadı',
+    bakYes: 'Yedek Var',
+    bakNo: 'Yedek Yok',
+    badges: {
+      patched_en: 'İngilizce',
+      patched_id: 'Endonezce',
+      patched_custom: 'Türkçe Aktif',
+      original: 'Orijinal JP',
+      modified: 'Değiştirilmiş',
+      missing: 'Eksik'
+    },
+    pcMissingTitle: 'Oyun Klasörü Bulunamadı',
+    pcMissingBody: 'Azur Promilia kurulum klasörü henüz algılanmadı.\n\nAZUPRO_JP klasörünü seçmek için "Klasör Seç"e tıklayın veya "Otomatik Bul"u çalıştırın.',
+    btnBrowseFolder: 'Klasör Seç',
+    dockPcMissing: 'Oyun klasörü seçilmedi — seçmek için tıklayın',
+    stagePcMissing: 'Oyun klasörü bulunamadı — Gözat veya Otomatik Bul ile seçin.',
+    // Keep minimal Android keys safe in case any helper references them
+    lblAnDeviceSec: 'Android (ADB)', anAdbNotFound: 'ADB yok', lblAnDevRow: 'Cihaz',
+    lblAnDevSub: 'ADB', anNoDevice: 'Cihaz yok', btnAnScan: 'Tara', btnAnBrowseAdb: 'ADB',
+    lblAnVerRow: 'Sürüm', lblAnVerSubSynced: (e) => e, lblAnVerSubMismatch: (r) => r,
+    anRunningBadge: 'Çalışıyor', anNotInstalled: 'Yüklü değil', lblAnPkgSec: 'Paketler',
+    anPkgSummaryRight: '', anNewsRowName: 'Duyurular', anNewsRowSub: '', anNewsReady: 'Hazır',
+    anNewsEmpty: 'Yok', anSheetNote: '', btnAnRollback: 'Geri Al', btnAnNews: 'Duyuru',
+    btnAnPatch: 'Kur', anIdleStage: '', anReadyOrig: '', anInstalledEn: '', anInstalledId: '',
+    anInstalledCustom: '', anBlockedTitle: '', anBlockedBody: () => '', anRollbackTitle: '',
+    anRollbackBody: () => '', btnAnGuide: '', modePcLbl: 'PC', modeAnLbl: 'Android',
+    btnSwitchToAndroid: 'Android', btnSwitchToPc: 'PC', btnSwitchDevice: 'Cihaz',
+    btnScanAgain: 'Tekrar Tara', btnOpenGuide: 'Rehber', btnBrowseAdb: 'ADB',
+    btnDlTools: 'İndir', btnClose: 'Kapat', btnConnectIp: 'Bağlan',
+    anAdbMissingTitle: '', anAdbMissingBody: '', anNoDevTitle: '', anNoDevBody: '',
+    anUnauthTitle: '', anUnauthBody: () => '', anNotInstTitle: '', anNotInstBody: () => '',
+    anDataMissTitle: '', anDataMissBody: () => '', heroAnScanning: '', heroAnAdbMiss: '',
+    heroAnNoDev: '', heroAnUnauth: () => '', heroAnNotInst: () => '', heroAnDataMiss: () => '',
+    heroAnRunning: () => '', heroAnEnOk: '', heroAnIdOk: '', heroAnCustomOk: '', heroAnOrig: '',
+    heroAnMixed: '', dockAnAdbMiss: '', dockAnNoDev: '', stageAnNoDev: '', stageAnNotInst: '',
+    anVerSyncedFmt: (v) => v, anVerMismatchFmt: (v) => v, guideTitle: '', guideHtml: ''
+  };
+
+  function t() { return TR; }
   function send(cmd, payload = {}) {
     if (window.ipc && window.ipc.postMessage) {
       window.ipc.postMessage(JSON.stringify({ cmd, lang: selectedLang, ...payload }));
     }
   }
-  function fmt(n) { return Number(n).toLocaleString(selectedLang === 'id' ? 'id-ID' : 'en-US'); }
+  function fmt(n) { return Number(n).toLocaleString('tr-TR'); }
   function nowTs() { const d = new Date(); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':'); }
 
   function switchTab(tab) {
@@ -2359,26 +2095,31 @@
     const tr = t();
     if (targetMode === 'pc') {
       if (!pcFolderValid || !lastTargets.length) {
-        renderProgress(0, 79786, tr.stagePcMissing);
+        renderProgress(0, DEFAULT_PC_TOTAL, tr.stagePcMissing);
         return;
       }
-      const totalStr = lastTargets.reduce((s, x) => s + x.string_count, 0) || 79786;
+      const totalStr = lastTargets.reduce((s, x) => s + x.string_count, 0) || DEFAULT_PC_TOTAL;
       const activeCount = lastTargets.filter(x => x.state === 'patched_en' || x.state === 'patched_id' || x.state === 'patched_custom').reduce((s, x) => s + x.string_count, 0);
       const allId = lastTargets.every(x => x.state === 'patched_id');
       const allEn = lastTargets.every(x => x.state === 'patched_en');
       const allCu = lastTargets.every(x => x.state === 'patched_custom');
-      renderProgress(activeCount, totalStr, allCu ? tr.installedCustom : (allId ? tr.installedId : (allEn ? tr.installedEn : tr.origReady)));
+      const anyPatched = activeCount > 0;
+      const isTr = !installedCustomCode || installedCustomCode.toUpperCase() === 'TR';
+      const stageTxt = allCu
+        ? (isTr ? tr.installedTr : tr.installedCustom(installedCustomCode))
+        : (allId ? tr.installedId : (allEn ? tr.installedEn : (anyPatched ? tr.partialReady : tr.origReady)));
+      renderProgress(activeCount, totalStr, stageTxt);
     } else {
       if (!androidScan) {
-        renderProgress(0, 79315, androidInited ? tr.stageAnNoDev : tr.anIdleStage);
+        renderProgress(0, DEFAULT_AN_TOTAL, androidInited ? tr.stageAnNoDev : tr.anIdleStage);
         return;
       }
       if (!androidScan.installed) {
-        renderProgress(0, 79315, tr.stageAnNotInst);
+        renderProgress(0, DEFAULT_AN_TOTAL, tr.stageAnNotInst);
         return;
       }
       const list = androidScan.targets || [];
-      const totalStr = list.reduce((s, x) => s + x.string_count, 0) || 79315;
+      const totalStr = list.reduce((s, x) => s + x.string_count, 0) || DEFAULT_AN_TOTAL;
       const activeCount = list.filter(x => x.state === 'patched_en' || x.state === 'patched_id' || x.state === 'patched_custom').reduce((s, x) => s + x.string_count, 0);
       const allId = list.length > 0 && list.every(x => x.state === 'patched_id');
       const allEn = list.length > 0 && list.every(x => x.state === 'patched_en');
@@ -2455,9 +2196,12 @@
     const allId = lastTargets.every(x => x.state === 'patched_id');
     const allCu = lastTargets.every(x => x.state === 'patched_custom');
     const allOrig = lastTargets.every(x => x.state === 'original');
+    const hasCu = lastTargets.some(x => x.state === 'patched_custom');
+    const hasOrig = lastTargets.some(x => x.state === 'original');
+    const isTr = !installedCustomCode || installedCustomCode.toUpperCase() === 'TR';
     if (allCu) {
       dot.className = 'state-diamond id';
-      txt.textContent = tr.stateCustomOk;
+      txt.textContent = isTr ? tr.stateTrOk : tr.stateCustomOk(installedCustomCode);
     } else if (allEn) {
       dot.className = 'state-diamond en';
       txt.textContent = tr.stateEnOk;
@@ -2467,6 +2211,9 @@
     } else if (allOrig) {
       dot.className = 'state-diamond';
       txt.textContent = tr.stateOrig;
+    } else if (hasCu && hasOrig) {
+      dot.className = 'state-diamond warn';
+      txt.textContent = tr.statePartialUpdate;
     } else {
       dot.className = 'state-diamond warn';
       txt.textContent = tr.stateMixed;
@@ -2494,7 +2241,7 @@
     lblVerRow.textContent = tr.lblVerRow;
 
     if (!clientVersion) {
-      lblVerSub.textContent = tr.lblVerSubSynced('v1.0.2 (r3283940)');
+      lblVerSub.textContent = tr.lblVerSubSynced('v1.0.2 (r3386147)');
       pkgDet.textContent = '—';
       pkgSt.className = 'pkg-state original';
       pkgSt.innerHTML = `<span class="pkg-dot"></span>—`;
@@ -2575,21 +2322,21 @@
 
   function renderCustomPack() {
     const tr = t();
-    $('btnContribute').textContent = tr.btnContribute;
+    if ($('btnContribute')) $('btnContribute').textContent = tr.btnContribute || '';
     $('lblCustomRow').textContent = tr.lblCustomRow;
     $('btnExportTemplate').textContent = tr.btnTemplate;
     $('btnLoadCustom').textContent = tr.btnLoadCustom;
     $('btnClearCustom').textContent = tr.btnClearCustom;
     if (customPack) {
       $('lblCustomSub').textContent = tr.lblCustomSubLoaded(customPack);
-      $('customStateBadge').className = 'pkg-state patched_id';
+      $('customStateBadge').className = 'pkg-state patched_en';
       $('customStateBadge').innerHTML = `<span class="pkg-dot"></span>${customPack.code}`;
       $('btnClearCustom').style.display = '';
       $('heroCustomBtn').classList.add('show');
       $('heroCustomText').textContent = tr.heroCustomFmt(customPack);
     } else {
       $('lblCustomSub').textContent = tr.lblCustomSubDefault;
-      $('customStateBadge').className = 'pkg-state original';
+      $('customStateBadge').className = 'pkg-state patched_id';
       $('customStateBadge').innerHTML = `<span class="pkg-dot"></span>${tr.customBuiltIn}`;
       $('btnClearCustom').style.display = 'none';
       $('heroCustomBtn').classList.remove('show');
@@ -2639,11 +2386,11 @@
 
   function applyUiLanguage() {
     const tr = t();
-    $('langEn').classList.toggle('active', selectedLang === 'en');
-    $('langId').classList.toggle('active', selectedLang === 'id');
+    if ($('langEn')) $('langEn').classList.toggle('active', selectedLang === 'en');
+    if ($('langId')) $('langId').classList.toggle('active', selectedLang === 'id');
     $('navLblHome').textContent = tr.navHome;
     $('navLblPackages').textContent = tr.navPackages;
-    $('navLblAndroid').textContent = tr.navAndroid;
+    if ($('navLblAndroid')) $('navLblAndroid').textContent = tr.navAndroid;
     $('navLblNews').textContent = tr.navNews;
     $('navLblLog').textContent = tr.navLog;
     $('heroDesc').textContent = tr.heroDesc;
@@ -2654,7 +2401,8 @@
     $('lblFolderRow').textContent = tr.lblFolderRow;
     $('lblFolderSub').textContent = tr.lblFolderSub;
     $('lblPackagesSec').textContent = tr.lblPackagesSec;
-    $('pkgSummaryRight').textContent = tr.pkgSummaryRight;
+    const totalStr = lastTargets.length ? lastTargets.reduce((s, x) => s + x.string_count, 0) : DEFAULT_PC_TOTAL;
+    $('pkgSummaryRight').textContent = tr.pkgSummaryRight(totalStr);
     $('lblNewsSec').textContent = tr.lblNewsSec;
     $('newsRow1Title').textContent = tr.newsRow1Title;
     $('newsRow1Sub').textContent = tr.newsRow1Sub;
@@ -2665,38 +2413,22 @@
     $('newsRow4Title').textContent = tr.newsRow4Title;
     $('newsRow4Sub').textContent = tr.newsRow4Sub;
     $('newsLangTag').innerHTML = `<span class="pkg-dot"></span>${tr.newsLangTag}`;
-    $('newsLangTag').className = 'pkg-state ' + (selectedLang === 'id' ? 'patched_id' : 'patched_en');
+    $('newsLangTag').className = 'pkg-state patched_en';
     $('newsNote').textContent = tr.newsNote;
     $('lblTerm').textContent = tr.lblTerm;
     $('btnAuto').textContent = tr.btnAuto;
     $('btnBrowse').textContent = tr.btnBrowse;
     $('btnScan').textContent = tr.btnScan;
     $('btnPatchText').textContent = tr.btnPatch;
-    $('btnNewsText').textContent = tr.btnNews;
+    if ($('btnNewsText')) $('btnNewsText').textContent = tr.btnNews;
     $('btnNewsPageText').textContent = tr.btnNews;
     $('btnRollbackText').textContent = tr.btnRollbackShort;
     $('btnRollbackPkgText').textContent = tr.btnRollbackFull;
-    $('btnCheckUpdate').textContent = tr.btnCheckUpdate;
+    if ($('btnCheckUpdate')) $('btnCheckUpdate').textContent = tr.btnCheckUpdate || '';
     $('sheetNote').innerHTML = tr.sheetNote;
     $('btnCopyLog').textContent = tr.copyLog;
     $('btnClearLog').textContent = tr.clearLog;
-    $('lblAnDeviceSec').textContent = tr.lblAnDeviceSec;
-    $('lblAnDevRow').textContent = tr.lblAnDevRow;
-    $('lblAnDevSub').textContent = tr.lblAnDevSub;
-    $('btnAnScan').textContent = tr.btnAnScan;
-    $('btnAnBrowseAdb').textContent = tr.btnAnBrowseAdb;
-    $('lblAnVerRow').textContent = tr.lblAnVerRow;
-    $('lblAnPkgSec').textContent = tr.lblAnPkgSec;
-    $('anPkgSummaryRight').textContent = tr.anPkgSummaryRight;
-    $('anSheetNote').innerHTML = tr.anSheetNote;
-    $('btnAnRollback').textContent = tr.btnAnRollback;
-    $('btnAnNews').textContent = tr.btnAnNews;
-    $('btnAnPatchText').textContent = tr.btnAnPatch;
-    $('btnAnGuide').textContent = tr.btnAnGuide;
-    $('modePc').textContent = tr.modePcLbl;
-    $('modeAndroid').textContent = tr.modeAnLbl;
     renderDockStrip();
-    renderAndroidView();
     updateCrumb();
     renderProcessAlert();
     updateHeroState();
@@ -2775,22 +2507,30 @@
     const tr = t();
     const box = $('targetsList');
     box.innerHTML = '';
+    const isTr = !installedCustomCode || installedCustomCode.toUpperCase() === 'TR';
+    const totalStr = list.reduce((s, x) => s + x.string_count, 0) || DEFAULT_PC_TOTAL;
+    $('pkgSummaryRight').textContent = tr.pkgSummaryRight(totalStr);
     for (const item of list) {
       const row = document.createElement('div');
       row.className = 'set-row';
       const bak = item.has_backup ? tr.bakYes : tr.bakNo;
+      const lbl = TARGET_LABELS[item.id] || { name: item.name, subtitle: item.subtitle };
+      let badgeTxt = tr.badges[item.state] || item.state;
+      if (item.state === 'patched_custom' && !isTr) {
+        badgeTxt = `${installedCustomCode} Aktif`;
+      }
       row.innerHTML = `
         <div>
           <div class="set-label"></div>
           <div class="set-sub"></div>
         </div>
         <div class="set-right">
-          <span class="pkg-count">${fmt(item.string_count)} str</span>
+          <span class="pkg-count">${fmt(item.string_count)} dize</span>
           <span class="pkg-bak">${bak}</span>
-          <span class="pkg-state ${item.state}"><span class="pkg-dot"></span>${tr.badges[item.state] || item.state}</span>
+          <span class="pkg-state ${item.state}"><span class="pkg-dot"></span>${badgeTxt}</span>
         </div>`;
-      row.querySelector('.set-label').textContent = item.name;
-      row.querySelector('.set-sub').textContent = item.subtitle;
+      row.querySelector('.set-label').textContent = lbl.name;
+      row.querySelector('.set-sub').textContent = lbl.subtitle;
       box.appendChild(row);
     }
     updateHeroState();
@@ -2938,7 +2678,7 @@
 
   function renderProgress(cur, tot, stage) {
     lastProgress = { current: cur, total: tot, stage: stage || lastProgress.stage };
-    const safeTot = Math.max(1, tot || 79786);
+    const safeTot = Math.max(1, tot || DEFAULT_PC_TOTAL);
     const pct = Math.min(100, (cur * 100) / safeTot);
     $('barFill').style.width = pct.toFixed(2) + '%';
     if (safeTot > 200000) {
@@ -2978,6 +2718,7 @@
         setBusy(false);
         const list = ev.targets || [];
         if (ev.version) clientVersion = ev.version;
+        if (ev.custom_code) installedCustomCode = ev.custom_code;
         if (ev.font_mode === 'barlow' || ev.font_mode === 'default') {
           selectedFontMode = ev.font_mode;
           saveFontModePref(selectedFontMode);
@@ -2989,7 +2730,7 @@
         break;
       }
       case 'progress':
-        renderProgress(ev.current || 0, ev.total || (targetMode === 'android' ? 79315 : 79786), ev.stage);
+        renderProgress(ev.current || 0, ev.total || (targetMode === 'android' ? DEFAULT_AN_TOTAL : DEFAULT_PC_TOTAL), ev.stage);
         break;
       case 'android_devices':
         androidInited = true;
@@ -3021,8 +2762,10 @@
         setBusy(!!ev.value);
         break;
       case 'update_checking':
-        $('btnCheckUpdate').disabled = !!ev.value || busy;
-        $('btnCheckUpdate').textContent = ev.value ? tr.checkingUpdates : tr.btnCheckUpdate;
+        if ($('btnCheckUpdate')) {
+          $('btnCheckUpdate').disabled = !!ev.value || busy;
+          $('btnCheckUpdate').textContent = ev.value ? (tr.checkingUpdates || '...') : (tr.btnCheckUpdate || '');
+        }
         break;
       case 'update_status':
         if (ev.info) {
@@ -3116,29 +2859,19 @@
     addLog(
       'info',
       selectedFontMode === 'barlow'
-        ? (selectedLang === 'id' ? 'Font UI Ringkas (Barlow) dicentang. Klik Pasang Patch untuk menerapkan.' : 'Compact UI Font (Barlow) enabled. Click Install Patch to apply.')
-        : (selectedLang === 'id' ? 'Font UI Ringkas (Barlow) dimatikan (kembali ke font bawaan). Klik Pasang Patch untuk menerapkan.' : 'Compact UI Font (Barlow) unchecked (original font). Click Install Patch to apply.')
+        ? 'Kompakt yazı tipi (Barlow) seçildi. Uygulamak için "Türkçe Yamayı Kur" butonuna tıklayın.'
+        : 'Kompakt yazı tipi kapatıldı (varsayılan yazı tipi). Uygulamak için "Türkçe Yamayı Kur" butonuna tıklayın.'
     );
   };
-  $('btnContribute').onclick = () => send('open_url', { url: 'https://github.com/notnedar/ruza-lang/blob/main/CONTRIBUTING.md' });
+  if ($('btnContribute')) $('btnContribute').onclick = () => send('open_url', { url: 'https://github.com/notnedar/ruza-lang/blob/main/CONTRIBUTING.md' });
   $('btnExportTemplate').onclick = () => send('export_pack_template');
   $('btnLoadCustom').onclick = () => send('pick_custom_pack');
   $('btnClearCustom').onclick = () => send('clear_custom_pack');
-  $('btnCheckUpdate').onclick = () => send('check_update');
+  if ($('btnCheckUpdate')) $('btnCheckUpdate').onclick = () => send('check_update');
 
-  // Language switcher
-  $('langEn').onclick = () => {
-    if (busy || selectedLang === 'en') return;
-    selectedLang = 'en';
-    applyUiLanguage();
-    addLog('info', 'Target patch language set to English (EN).');
-  };
-  $('langId').onclick = () => {
-    if (busy || selectedLang === 'id') return;
-    selectedLang = 'id';
-    applyUiLanguage();
-    addLog('info', 'Bahasa target patch diatur ke Bahasa Indonesia (ID).');
-  };
+  // Language switcher (disabled in TR-only UI)
+  if ($('langEn')) $('langEn').onclick = () => {};
+  if ($('langId')) $('langId').onclick = () => {};
 
   // Folder, Device & Log actions
   const triggerAuto = () => send('auto_detect');
@@ -3177,9 +2910,8 @@
   function ensurePcReady() {
     const tr = t();
     if (!pcFolderValid || !$('folderInput').value.trim()) {
-      addLog('warn', 'PC client installation folder not detected — prompt user to browse or auto-scan.');
+      addLog('warn', 'Oyun kurulum klasörü algılanamadı — lütfen Gözat veya Otomatik Bul ile seçin.');
       openModal(tr.pcMissingTitle, tr.pcMissingBody, [
-        { label: tr.btnSwitchToAndroid, cls: 'btn-white', onClick: () => setTargetMode('android') },
         { label: tr.btnAuto, cls: 'btn-white', onClick: () => triggerAuto() },
         { label: tr.btnBrowseFolder, cls: 'btn-charcoal', onClick: () => triggerBrowse() }
       ]);
@@ -3369,7 +3101,7 @@
   }
 
   $('btnPatch').onclick = () => targetMode === 'android' ? triggerAndroidPatch(true) : triggerPcPatch();
-  $('btnNews').onclick = () => targetMode === 'android' ? triggerAndroidNews(true) : triggerPcNews();
+  if ($('btnNews')) $('btnNews').onclick = () => targetMode === 'android' ? triggerAndroidNews(true) : triggerPcNews();
   $('btnRollback').onclick = () => targetMode === 'android' ? triggerAndroidRollback(true) : triggerPcRollback();
   $('btnNewsPage').onclick = triggerPcNews;
   $('btnRollbackPkg').onclick = triggerPcRollback;

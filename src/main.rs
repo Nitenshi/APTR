@@ -386,7 +386,7 @@ fn run_cli_scan(game_dir: &str, out_log: &str) -> i32 {
     });
     let active_sum: usize = targets
         .iter()
-        .filter(|t| t.state == "patched_en" || t.state == "patched_id")
+        .filter(|t| t.state == "patched_en" || t.state == "patched_id" || t.state == "patched_custom")
         .map(|t| t.string_count)
         .sum();
     let bak_cnt = targets.iter().filter(|t| t.has_backup).count();
@@ -398,7 +398,10 @@ fn run_cli_scan(game_dir: &str, out_log: &str) -> i32 {
         targets.len()
     ));
     let _ = std::fs::write(out_log, lines.join("\n"));
-    let all_patched = targets.iter().all(|t| (t.state == "patched_en" || t.state == "patched_id") && t.has_backup);
+    let all_patched = targets.iter().all(|t| {
+        (t.state == "patched_en" || t.state == "patched_id" || t.state == "patched_custom")
+            && t.has_backup
+    });
     if all_patched { 0 } else { 2 }
 }
 
@@ -468,7 +471,7 @@ fn main() {
     let proxy = event_loop.create_proxy();
 
     let window = WindowBuilder::new()
-        .with_title("Ruza-Lang Patcher v0.9.6 — EN / ID + Custom Packs")
+        .with_title("Azur Promilia Türkçe Yama")
         .with_inner_size(LogicalSize::new(960.0, 580.0))
         .with_decorations(false)
         .with_resizable(false)
@@ -515,42 +518,33 @@ fn main() {
                 }
                 "init" | "auto_detect" => {
                     let is_init = parsed.cmd == "init";
-                    if is_init {
-                        let up_proxy = p.clone();
-                        thread::spawn(move || {
-                            if let Ok(info) = updater::check_for_update() {
-                                if info.has_update {
-                                    push_log(
-                                        &up_proxy,
-                                        LogLevel::Info,
-                                        &format!(
-                                            "New patcher release available: {} (current: {}).",
-                                            info.latest_version, info.current_version
-                                        ),
-                                    );
-                                }
-                                push_event(
-                                    &up_proxy,
-                                    json!({ "type": "update_status", "silent": true, "info": info }),
-                                );
-                            }
-                        });
-                    }
                     thread::spawn(move || {
                         if is_init {
-                            push_log(&p, LogLevel::Info, "Ruza-Lang Translation Patcher v0.9.6 (Hotfix-Proof Universal Engine · EN / ID + Custom Packs · PC + Android ADB) initialized.");
-                            push_log(&p, LogLevel::Info, "Safety: Dynamic bundle auto-discovery, exact byte sizes & SHA-256 verification.");
+                            push_log(
+                                &p,
+                                LogLevel::Info,
+                                &format!(
+                                    "Azur Promilia Türkçe Yama (v{} · r{} · Gömülü TR Paketi) başlatıldı.",
+                                    patch_engine::EXPECTED_CLIENT_VERSION,
+                                    patch_engine::EXPECTED_RES_REVISION
+                                ),
+                            );
+                            push_log(
+                                &p,
+                                LogLevel::Info,
+                                "Güvenlik: Otomatik paket algılama, birebir bayt boyutu ve SHA-256 doğrulama aktif.",
+                            );
                         }
                         let procs = patch_engine::find_running_game_processes();
                         push_event(&p, json!({ "type": "processes", "processes": procs }));
                         let detected = patch_engine::auto_detect_game_folder();
                         if !detected.is_empty() {
                             push_event(&p, json!({ "type": "folder", "path": detected, "valid": true }));
-                            push_log(&p, LogLevel::Ok, &format!("Detected target folder: {}", detected));
+                            push_log(&p, LogLevel::Ok, &format!("Oyun klasörü algılandı: {}", detected));
                             do_scan(&p, &detected);
                         } else {
                             push_event(&p, json!({ "type": "folder", "path": "", "valid": false }));
-                            push_log(&p, LogLevel::Warn, "Could not auto-detect target folder. Click 'Browse...' to pick it.");
+                            push_log(&p, LogLevel::Warn, "Oyun klasörü otomatik bulunamadı. 'Gözat' ile AZUPRO_JP klasörünü seçin.");
                         }
                     });
                 }
@@ -558,7 +552,7 @@ fn main() {
                     let start = parsed.path.unwrap_or_default();
                     thread::spawn(move || {
                         let mut dlg = rfd::FileDialog::new()
-                            .set_title("Select Target Installation Directory");
+                            .set_title("Azur Promilia Kurulum Klasörünü Seçin (AZUPRO_JP)");
                         if !start.is_empty() && PathBuf::from(&start).is_dir() {
                             dlg = dlg.set_directory(&start);
                         }
@@ -569,7 +563,7 @@ fn main() {
                             if valid {
                                 do_scan(&p, &s);
                             } else {
-                                push_log(&p, LogLevel::Error, &format!("Invalid target folder: {}", s));
+                                push_log(&p, LogLevel::Error, &format!("Geçersiz oyun klasörü: {}", s));
                             }
                         }
                     });
@@ -581,8 +575,8 @@ fn main() {
                 "pick_custom_pack" => {
                     thread::spawn(move || {
                         let dlg = rfd::FileDialog::new()
-                            .set_title("Select Custom Language Pack (.json)")
-                            .add_filter("Language Pack JSON", &["json"]);
+                            .set_title("Özel Dil Paketi Seçin (.json)")
+                            .add_filter("Dil Paketi JSON", &["json"]);
                         if let Some(file) = dlg.pick_file() {
                             match patch_engine::load_custom_pack(&file) {
                                 Ok(pack) => {
@@ -590,7 +584,7 @@ fn main() {
                                         &p,
                                         LogLevel::Ok,
                                         &format!(
-                                            "Loaded Custom Language Pack: {} ({}) · base={} · {} overrides ({})",
+                                            "Özel dil paketi yüklendi: {} ({}) · taban={} · {} kayıt ({})",
                                             pack.meta.name,
                                             pack.meta.code,
                                             pack.meta.base.to_uppercase(),
@@ -601,47 +595,37 @@ fn main() {
                                     push_event(&p, json!({ "type": "custom_pack", "pack": pack.meta }));
                                 }
                                 Err(e) => {
-                                    push_log(&p, LogLevel::Error, &format!("Custom pack load failed: {}", e));
-                                    let title = match lang {
-                                        PatchLang::Id => "Paket Bahasa Kustom Tidak Valid",
-                                        PatchLang::En => "Invalid Custom Language Pack",
-                                    };
-                                    push_event(&p, json!({ "type": "alert", "title": title, "body": e }));
+                                    push_log(&p, LogLevel::Error, &format!("Özel paket yüklenemedi: {}", e));
+                                    push_event(&p, json!({ "type": "alert", "title": "Geçersiz Dil Paketi", "body": e }));
                                 }
                             }
                         }
                     });
                 }
                 "clear_custom_pack" => {
-                    push_log(&p, LogLevel::Info, "Cleared Custom Language Pack — using built-in EN / ID.");
+                    push_log(&p, LogLevel::Info, "Özel dil paketi kaldırıldı — gömülü Türkçe (TR) paketi kullanılacak.");
                     push_event(&p, json!({ "type": "custom_pack", "pack": serde_json::Value::Null }));
                 }
                 "export_pack_template" => {
                     thread::spawn(move || {
                         let dlg = rfd::FileDialog::new()
-                            .set_title("Save Custom Language Pack Template")
-                            .set_file_name("ruza-custom-pack-template.json")
-                            .add_filter("Language Pack JSON", &["json"]);
+                            .set_title("Dil Paketi Şablonunu Kaydet")
+                            .set_file_name("azur-promilia-tr-sablon.json")
+                            .add_filter("Dil Paketi JSON", &["json"]);
                         if let Some(dst) = dlg.save_file() {
                             match patch_engine::export_custom_pack_template(&dst) {
                                 Ok(()) => {
                                     let s = dst.to_string_lossy().to_string();
-                                    push_log(&p, LogLevel::Ok, &format!("Saved Custom Language Pack template: {}", s));
-                                    let (title, body) = match lang {
-                                        PatchLang::Id => (
-                                            "Template Tersimpan!",
-                                            format!("Template JSON berhasil disimpan di:\n{}\n\nEdit file tersebut, lalu klik Muat JSON untuk langsung memasang bahasamu sendiri di PC maupun Android.", s),
-                                        ),
-                                        PatchLang::En => (
-                                            "Template Saved!",
-                                            format!("Starter JSON template saved to:\n{}\n\nEdit the file and click Load JSON to install your own language pack on both PC and Android.", s),
-                                        ),
-                                    };
-                                    push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                                    push_log(&p, LogLevel::Ok, &format!("Dil paketi şablonu kaydedildi: {}", s));
+                                    push_event(&p, json!({
+                                        "type": "alert",
+                                        "title": "Şablon Kaydedildi",
+                                        "body": format!("Başlangıç JSON şablonu kaydedildi:\n{}\n\nDüzenledikten sonra 'JSON Yükle' ile özel paket olarak kullanabilirsiniz.", s)
+                                    }));
                                 }
                                 Err(e) => {
                                     push_log(&p, LogLevel::Error, &e);
-                                    push_event(&p, json!({ "type": "alert", "title": "Export Failed", "body": e }));
+                                    push_event(&p, json!({ "type": "alert", "title": "Şablon Kaydedilemedi", "body": e }));
                                 }
                             }
                         }
@@ -654,38 +638,27 @@ fn main() {
                     thread::spawn(move || {
                         let path = PathBuf::from(&dir);
                         if !patch_engine::is_valid_game_folder(&path) {
-                            push_log(&p, LogLevel::Error, "Invalid target folder! Select a valid directory first.");
-                            let (title, msg) = match lang {
-                                PatchLang::Id => (
-                                    "Folder Tidak Valid",
-                                    "Pilih folder instalasi target yang valid terlebih dahulu.",
-                                ),
-                                PatchLang::En => (
-                                    "Invalid Folder",
-                                    "Please select a valid target installation directory first.",
-                                ),
-                            };
-                            push_event(&p, json!({ "type": "alert", "title": title, "body": msg }));
+                            push_log(&p, LogLevel::Error, "Geçersiz oyun klasörü! Önce doğru AZUPRO_JP klasörünü seçin.");
+                            push_event(&p, json!({
+                                "type": "alert",
+                                "title": "Geçersiz Klasör",
+                                "body": "Lütfen önce geçerli Azur Promilia kurulum klasörünü (AZUPRO_JP) seçin."
+                            }));
                             return;
                         }
                         let procs = patch_engine::find_running_game_processes();
                         push_event(&p, json!({ "type": "processes", "processes": procs }));
                         if !procs.is_empty() {
                             let list = procs.iter().map(|x| format!("• {} (PID {})", x.name, x.pid)).collect::<Vec<_>>().join("\n");
-                            push_log(&p, LogLevel::Error, "BLOCKED: Game or launcher is running!");
-                            let (title, body) = match lang {
-                                PatchLang::Id => (
-                                    "Tutup Game / Launcher Dulu",
-                                    format!("Harap tutup dulu proses berikut sebelum install patch:\n{}", list),
-                                ),
-                                PatchLang::En => (
-                                    "Close Game / Launcher First",
-                                    format!("Please close these processes before patching:\n{}", list),
-                                ),
-                            };
-                            push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                            push_log(&p, LogLevel::Error, "ENGELLENDİ: Oyun veya başlatıcı (launcher) şu an çalışıyor!");
+                            push_event(&p, json!({
+                                "type": "alert",
+                                "title": "Önce Oyunu / Başlatıcıyı Kapatın",
+                                "body": format!("Yama kurmadan önce lütfen şu işlemleri kapatın:\n{}", list)
+                            }));
                             return;
                         }
+                        let has_external_custom = custom_path.as_deref().filter(|s| !s.trim().is_empty()).is_some();
                         let custom_pack = match custom_path.as_deref().filter(|s| !s.trim().is_empty()) {
                             Some(cp) => match patch_engine::load_custom_pack(std::path::Path::new(cp)) {
                                 Ok(pk) => {
@@ -693,14 +666,14 @@ fn main() {
                                     Some(pk)
                                 }
                                 Err(e) => {
-                                    push_log(&p, LogLevel::Error, &format!("Custom pack load failed: {}", e));
-                                    push_event(&p, json!({ "type": "alert", "title": "Custom Pack Error", "body": e }));
+                                    push_log(&p, LogLevel::Error, &format!("Özel paket yüklenemedi: {}", e));
+                                    push_event(&p, json!({ "type": "alert", "title": "Özel Paket Hatası", "body": e }));
                                     return;
                                 }
                             },
                             None => match patch_engine::load_builtin_tr_pack() {
                                 Ok(pk) => {
-                                    push_log(&p, LogLevel::Info, "Gömülü Türkçe paket yüklendi.");
+                                    push_log(&p, LogLevel::Info, "Gömülü Türkçe (TR) paketi yüklendi.");
                                     Some(pk)
                                 }
                                 Err(e) => {
@@ -722,40 +695,35 @@ fn main() {
                             },
                         ) {
                             Ok(n) => {
-                                let (title, body) = if let Some(ref c) = custom_pack {
-                                    match lang {
-                                        PatchLang::Id => (
-                                            "Patch Bahasa Kustom Selesai!".to_string(),
+                                let (title, body) = if has_external_custom {
+                                    if let Some(ref c) = custom_pack {
+                                        (
+                                            format!("Özel Dil Paketi ({}) Kuruldu!", c.meta.code),
                                             format!(
-                                                "Paket kustom {} ({}) berhasil dipasang & diverifikasi 100%!\nBase: {} · Override: {} · Total di-rewrite: {} strings.",
-                                                c.meta.name, c.meta.code, c.meta.base.to_uppercase(), c.meta.total_count, n
+                                                "{} ({}) dil paketi başarıyla kuruldu ve %100 doğrulandı!\nKayıt sayısı: {} · Toplam yazılan: {} dize.",
+                                                c.meta.name, c.meta.code, c.meta.total_count, n
                                             ),
-                                        ),
-                                        PatchLang::En => (
-                                            "Custom Language Patch Complete!".to_string(),
-                                            format!(
-                                                "Custom pack {} ({}) installed & verified 100%!\nBase: {} · Overrides: {} · Total rewritten: {} strings.",
-                                                c.meta.name, c.meta.code, c.meta.base.to_uppercase(), c.meta.total_count, n
-                                            ),
-                                        ),
+                                        )
+                                    } else {
+                                        (
+                                            "Yama Kuruldu!".to_string(),
+                                            format!("Yama başarıyla kuruldu ve %100 doğrulandı!\nToplam yazılan: {} dize.", n),
+                                        )
                                     }
                                 } else {
-                                    match lang {
-                                        PatchLang::Id => (
-                                            "Patch Bahasa Indonesia Selesai!".to_string(),
-                                            format!("Patch Bahasa Indonesia (ID) berhasil dipasang & diverifikasi 100%!\nTotal string di-rewrite: {} strings.", n),
+                                    (
+                                        "Türkçe Yama Kuruldu!".to_string(),
+                                        format!(
+                                            "Azur Promilia Türkçe yaması başarıyla kuruldu ve %100 doğrulandı!\nToplam çevrilen dize: {} (SHA-256 doğrulandı).",
+                                            n
                                         ),
-                                        PatchLang::En => (
-                                            "English Patch Complete!".to_string(),
-                                            format!("English (EN) patch installed & verified 100%!\nTotal strings rewritten: {} strings.", n),
-                                        ),
-                                    }
+                                    )
                                 };
                                 push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
                             }
                             Err(e) => {
-                                push_log(&p, LogLevel::Error, &format!("PATCH FAILED: {}", e));
-                                push_event(&p, json!({ "type": "alert", "title": "Patch Failed", "body": e }));
+                                push_log(&p, LogLevel::Error, &format!("YAMA HATASI: {}", e));
+                                push_event(&p, json!({ "type": "alert", "title": "Yama Kurulumu Başarısız", "body": e }));
                             }
                         }
                         do_scan(&p, &dir);
@@ -767,53 +735,41 @@ fn main() {
                         push_event(&p, json!({ "type": "processes", "processes": procs }));
                         if !procs.is_empty() {
                             let list = procs.iter().map(|x| format!("• {} (PID {})", x.name, x.pid)).collect::<Vec<_>>().join("\n");
-                            push_log(&p, LogLevel::Error, "BLOCKED: Target process is running!");
-                            let (title, body) = match lang {
-                                PatchLang::Id => (
-                                    "Tutup Proses Target Dulu",
-                                    format!("Harap tutup dulu proses berikut sebelum translate news:\n{}", list),
-                                ),
-                                PatchLang::En => (
-                                    "Close Running Process First",
-                                    format!("Please close these processes before translating news:\n{}", list),
-                                ),
-                            };
-                            push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                            push_log(&p, LogLevel::Error, "ENGELLENDİ: Oyun veya başlatıcı çalışıyor!");
+                            push_event(&p, json!({
+                                "type": "alert",
+                                "title": "Önce Oyunu / Başlatıcıyı Kapatın",
+                                "body": format!("Duyuruları yamamadan önce lütfen şu işlemleri kapatın:\n{}", list)
+                            }));
                             return;
                         }
                         let cache_dir = match patch_engine::default_news_cache_dir() {
                             Ok(d) => d,
                             Err(e) => {
                                 push_log(&p, LogLevel::Error, &e);
-                                push_event(&p, json!({ "type": "alert", "title": "News Cache Error", "body": e }));
+                                push_event(&p, json!({ "type": "alert", "title": "Duyuru Önbelleği Bulunamadı", "body": e }));
                                 return;
                             }
                         };
                         push_event(&p, json!({ "type": "busy", "value": true }));
                         match patch_engine::patch_news_cache(
                             &cache_dir,
-                            lang,
+                            PatchLang::En,
                             |m, l| push_log(&p, l, m),
                             |cur, tot, st| {
                                 push_event(&p, json!({ "type": "progress", "current": cur, "total": tot, "stage": st }));
                             },
                         ) {
                             Ok((patched, total)) => {
-                                let (title, body) = match lang {
-                                    PatchLang::Id => (
-                                        "News Bahasa Indonesia Selesai!",
-                                        format!("Berhasil menerjemahkan {}/{} pengumuman cache in-game ke Bahasa Indonesia (ID).\nBackup asli disimpan di _NewsPatchBackup\\.", patched, total),
-                                    ),
-                                    PatchLang::En => (
-                                        "News Translation Complete!",
-                                        format!("Successfully translated {}/{} cached in-game announcements to English (EN).\nOriginal backup saved in _NewsPatchBackup\\.", patched, total),
-                                    ),
-                                };
-                                push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                                push_event(&p, json!({
+                                    "type": "alert",
+                                    "title": "Duyuru Çevirisi (EN) Tamamlandı!",
+                                    "body": format!("Önbellekteki {}/{} oyun içi duyuru İngilizceye (EN) çevrildi.\nOrijinal yedek _NewsPatchBackup\\ klasörüne kaydedildi.", patched, total)
+                                }));
                             }
                             Err(e) => {
-                                push_log(&p, LogLevel::Error, &format!("NEWS PATCH FAILED: {}", e));
-                                push_event(&p, json!({ "type": "alert", "title": "Translate News Failed", "body": e }));
+                                push_log(&p, LogLevel::Error, &format!("DUYURU YAMA HATASI: {}", e));
+                                push_event(&p, json!({ "type": "alert", "title": "Duyuru Çevirisi Başarısız", "body": e }));
                             }
                         }
                         push_event(&p, json!({ "type": "busy", "value": false }));
@@ -824,25 +780,19 @@ fn main() {
                     thread::spawn(move || {
                         let path = PathBuf::from(&dir);
                         if !patch_engine::is_valid_game_folder(&path) {
-                            push_log(&p, LogLevel::Error, "Invalid target folder! Select a valid directory first.");
+                            push_log(&p, LogLevel::Error, "Geçersiz oyun klasörü! Önce doğru AZUPRO_JP klasörünü seçin.");
                             return;
                         }
                         let procs = patch_engine::find_running_game_processes();
                         push_event(&p, json!({ "type": "processes", "processes": procs }));
                         if !procs.is_empty() {
                             let list = procs.iter().map(|x| format!("• {} (PID {})", x.name, x.pid)).collect::<Vec<_>>().join("\n");
-                            push_log(&p, LogLevel::Error, "BLOCKED: Game or launcher is running!");
-                            let (title, body) = match lang {
-                                PatchLang::Id => (
-                                    "Tutup Game / Launcher Dulu",
-                                    format!("Harap tutup dulu proses berikut sebelum rollback:\n{}", list),
-                                ),
-                                PatchLang::En => (
-                                    "Close Game / Launcher First",
-                                    format!("Please close these processes before rollback:\n{}", list),
-                                ),
-                            };
-                            push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                            push_log(&p, LogLevel::Error, "ENGELLENDİ: Oyun veya başlatıcı çalışıyor!");
+                            push_event(&p, json!({
+                                "type": "alert",
+                                "title": "Önce Oyunu / Başlatıcıyı Kapatın",
+                                "body": format!("Orijinale dönmeden önce lütfen şu işlemleri kapatın:\n{}", list)
+                            }));
                             return;
                         }
                         push_event(&p, json!({ "type": "busy", "value": true }));
@@ -856,21 +806,15 @@ fn main() {
                             },
                         ) {
                             Ok(n) => {
-                                let (title, body) = match lang {
-                                    PatchLang::Id => (
-                                        "Rollback Selesai",
-                                        format!("Berhasil mengembalikan {}/4 file ke Original JP & hash SHA-256 terverifikasi.", n),
-                                    ),
-                                    PatchLang::En => (
-                                        "Rollback Complete",
-                                        format!("Successfully restored {}/4 files to Original JP with verified SHA-256 hashes.", n),
-                                    ),
-                                };
-                                push_event(&p, json!({ "type": "alert", "title": title, "body": body }));
+                                push_event(&p, json!({
+                                    "type": "alert",
+                                    "title": "Orijinal Japoncaya Dönüldü",
+                                    "body": format!("{}/4 oyun dosyası başarıyla orijinal Japonca haline geri yüklendi ve SHA-256 doğrulaması tamamlandı.", n)
+                                }));
                             }
                             Err(e) => {
-                                push_log(&p, LogLevel::Error, &format!("ROLLBACK FAILED: {}", e));
-                                push_event(&p, json!({ "type": "alert", "title": "Rollback Failed", "body": e }));
+                                push_log(&p, LogLevel::Error, &format!("GERİ YÜKLEME HATASI: {}", e));
+                                push_event(&p, json!({ "type": "alert", "title": "Geri Yükleme Başarısız", "body": e }));
                             }
                         }
                         do_scan(&p, &dir);
@@ -1239,32 +1183,32 @@ fn do_scan(proxy: &tao::event_loop::EventLoopProxy<UserEvent>, dir_str: &str) {
     let valid = patch_engine::is_valid_game_folder(&dir);
     push_event(proxy, json!({ "type": "folder", "path": dir_str, "valid": valid }));
     if !valid {
-        push_log(proxy, LogLevel::Error, &format!("Invalid game folder: {}", dir_str));
+        push_log(proxy, LogLevel::Error, &format!("Geçersiz oyun klasörü: {}", dir_str));
         push_event(proxy, json!({ "type": "busy", "value": false }));
         return;
     }
     push_event(proxy, json!({ "type": "busy", "value": true }));
-    push_log(proxy, LogLevel::Info, &format!("Scanning {}...", dir_str));
+    push_log(proxy, LogLevel::Info, &format!("Taranıyor: {}...", dir_str));
     let targets: Vec<TargetStatus> = patch_engine::scan_game_folder(&dir, |m, l| push_log(proxy, l, m));
     let ver = patch_engine::detect_client_version(&dir, &targets);
     let ver_display = match (ver.detected_version.is_empty(), ver.detected_res_rev.is_empty()) {
         (false, false) => format!("v{} (r{})", ver.detected_version, ver.detected_res_rev),
         (false, true) => format!("v{}", ver.detected_version),
         (true, false) => format!("r{}", ver.detected_res_rev),
-        (true, true) => format!("v{} (hash-verified)", ver.expected_version),
+        (true, true) => format!("v{} (hash doğrulandı)", ver.expected_version),
     };
     if ver.status == "synced" {
         push_log(
             proxy,
             LogLevel::Ok,
-            &format!("Client version check: {} — Synced with patcher.", ver_display),
+            &format!("İstemci sürüm kontrolü: {} — Yama ile uyumlu.", ver_display),
         );
     } else {
         push_log(
             proxy,
             LogLevel::Warn,
             &format!(
-                "Client version mismatch ({}) vs verified v{} (r{}): {}. Waiting for a patcher update is recommended (install remains allowed).",
+                "İstemci sürümü farklı ({}) — beklenen v{} (r{}): {}. Oyun güncellenmiş olabilir; yine de kurulum denenebilir.",
                 ver_display,
                 ver.expected_version,
                 ver.expected_res_rev,
@@ -1272,23 +1216,47 @@ fn do_scan(proxy: &tao::event_loop::EventLoopProxy<UserEvent>, dir_str: &str) {
             ),
         );
     }
+    let st = patch_engine::load_patch_state(&dir.join("_ENPatchBackup"));
+    let installed_custom_code = if !st.vstring.custom_code.is_empty() {
+        st.vstring.custom_code.clone()
+    } else if !st.static_ui.custom_code.is_empty() {
+        st.static_ui.custom_code.clone()
+    } else if !st.static_pkg.custom_code.is_empty() {
+        st.static_pkg.custom_code.clone()
+    } else {
+        "TR".to_string()
+    };
+    let total_sum: usize = targets.iter().map(|t| t.string_count).sum();
     let en_sum: usize = targets.iter().filter(|t| t.state == "patched_en").map(|t| t.string_count).sum();
     let id_sum: usize = targets.iter().filter(|t| t.state == "patched_id").map(|t| t.string_count).sum();
     let cu_sum: usize = targets.iter().filter(|t| t.state == "patched_custom").map(|t| t.string_count).sum();
-    let summary = if cu_sum > 0 && en_sum == 0 && id_sum == 0 {
-        format!("Scan done: {} strings currently patched with Custom Language Pack.", cu_sum)
+    let all_cu = !targets.is_empty() && targets.iter().all(|t| t.state == "patched_custom");
+    let summary = if all_cu && installed_custom_code.eq_ignore_ascii_case("TR") {
+        format!("Tarama tamamlandı: {} / {} dize Türkçe (TR) aktif.", cu_sum, total_sum)
+    } else if cu_sum > 0 && en_sum == 0 && id_sum == 0 && installed_custom_code.eq_ignore_ascii_case("TR") {
+        format!("Tarama tamamlandı: Kısmi Türkçe yama ({} / {} dize) — oyun güncellenmiş olabilir, yamayı yeniden kurun.", cu_sum, total_sum)
+    } else if cu_sum > 0 && en_sum == 0 && id_sum == 0 {
+        format!("Tarama tamamlandı: {} / {} dize özel paket ({}) ile yamalı.", cu_sum, total_sum, installed_custom_code)
     } else if id_sum > 0 && en_sum == 0 {
-        format!("Scan done: {} / {} strings currently in Bahasa Indonesia (ID).", id_sum, patch_engine::TOTAL_STRINGS)
+        format!("Tarama tamamlandı: {} / {} dize Endonezce (ID) yamalı.", id_sum, total_sum)
     } else if en_sum > 0 && id_sum == 0 {
-        format!("Scan done: {} / {} strings currently in English (EN).", en_sum, patch_engine::TOTAL_STRINGS)
+        format!("Tarama tamamlandı: {} / {} dize İngilizce (EN) yamalı.", en_sum, total_sum)
     } else if en_sum > 0 || id_sum > 0 || cu_sum > 0 {
-        format!("Scan done: mixed state (EN={}, ID={}, Custom={}).", en_sum, id_sum, cu_sum)
+        format!("Tarama tamamlandı: Karışık yama durumu (TR/Özel={}, EN={}, ID={}).", cu_sum, en_sum, id_sum)
     } else {
-        format!("Scan done: Original JP (0 / {} strings translated).", patch_engine::TOTAL_STRINGS)
+        format!("Tarama tamamlandı: Orijinal Japonca (0 / {} dize çevrili) — kuruluma hazır.", total_sum)
     };
-    let st = patch_engine::load_patch_state(&dir.join("_ENPatchBackup"));
     push_log(proxy, LogLevel::Ok, &summary);
-    push_event(proxy, json!({ "type": "scan_result", "targets": targets, "version": ver, "font_mode": st.font_mode }));
+    push_event(
+        proxy,
+        json!({
+            "type": "scan_result",
+            "targets": targets,
+            "version": ver,
+            "font_mode": st.font_mode,
+            "custom_code": installed_custom_code
+        }),
+    );
 }
 
 fn do_android_detect(

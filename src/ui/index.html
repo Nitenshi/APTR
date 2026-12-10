@@ -1408,11 +1408,11 @@
 <div class="shell">
   <!-- LEFT SLIM LAUNCHER RAIL -->
   <aside class="rail">
-    <div class="rail-brand" data-drag="1" title="Azur Promilia Türkçe Yama · r3386147">
+    <div class="rail-brand" data-drag="1" title="Azur Promilia Türkçe Yama · r3421686">
       <div class="mark-box">
         <span style="font-size:13px;font-weight:800;letter-spacing:0.6px;color:#f3eee2;">TR</span>
       </div>
-      <span class="rail-ver">r3386147</span>
+      <span class="rail-ver">r3421686</span>
     </div>
 
     <nav class="rail-nav">
@@ -1487,7 +1487,7 @@
             <div style="display:flex;align-items:center;gap:12px;">
               <button id="heroVerBtn" class="hero-ver-btn" type="button" style="display:none;">
                 <span class="hero-ver-dot"></span>
-                <span id="heroVerText">İstemci v1.0.2 (r3386147) &middot; Uyumlu</span>
+                <span id="heroVerText">İstemci v1.0.2 (r3421686) &middot; Uyumlu</span>
               </button>
               <button id="btnShowHomeLog" class="hero-ver-btn" type="button" style="display:none;text-decoration:underline;text-underline-offset:3px;">
                 <span id="btnShowHomeLogText">İşlem Günlüğünü Göster</span>
@@ -1523,7 +1523,7 @@
         <div class="dock-left">
           <div class="dock-status">
             <span id="progStage" class="dock-stage">Hazır &mdash; oyun klasörü taranıyor...</span>
-            <span id="progCount" class="dock-count">0 / 80.497</span>
+            <span id="progCount" class="dock-count">0 / 80.513</span>
           </div>
           <div class="dock-meta-row">
             <div class="mode-seg" role="group" aria-label="Target platform" style="display:none;">
@@ -1605,17 +1605,17 @@
             <div class="set-row">
               <div>
                 <div id="lblVerRow" class="set-label">İstemci Sürüm Uyumu</div>
-                <div id="lblVerSub" class="set-sub">v1.0.2 (r3386147) için doğrulandı</div>
+                <div id="lblVerSub" class="set-sub">v1.0.2 (r3421686) için doğrulandı</div>
               </div>
               <div class="set-right">
-                <span id="pkgVerDetected" class="pkg-count">v1.0.2 &middot; r3386147</span>
+                <span id="pkgVerDetected" class="pkg-count">v1.0.2 &middot; r3421686</span>
                 <span id="pkgVerState" class="pkg-state patched_id"><span class="pkg-dot"></span>Uyumlu</span>
               </div>
             </div>
             <div class="set-row">
               <div>
                 <div id="lblCustomRow" class="set-label">Dil Paketi</div>
-                <div id="lblCustomSub" class="set-sub">Gömülü Türkçe paket (80.139 kayıt · r3386147) — isterseniz harici .json yükleyebilirsiniz</div>
+                <div id="lblCustomSub" class="set-sub">Gömülü Türkçe paket (80.155 kayıt · r3421686) — isterseniz harici .json yükleyebilirsiniz</div>
               </div>
               <div class="set-right" style="gap: 7px;">
                 <span id="customStateBadge" class="pkg-state patched_id" style="min-width:auto;"><span class="pkg-dot"></span>Gömülü TR</span>
@@ -1628,7 +1628,7 @@
 
           <div class="sec-bar">
             <span id="lblPackagesSec">Oyun Dil Paketleri</span>
-            <span class="sec-bar-right" id="pkgSummaryRight">80.497 doğrulanmış dize</span>
+            <span class="sec-bar-right" id="pkgSummaryRight">80.513 doğrulanmış dize</span>
           </div>
           <div class="rows-block" id="targetsList" style="margin-bottom: 6px;"></div>
 
@@ -1814,8 +1814,8 @@
 
 <script>
   const $ = (id) => document.getElementById(id);
-  const DEFAULT_PC_TOTAL = 80497;
-  const DEFAULT_AN_TOTAL = 80026;
+  const DEFAULT_PC_TOTAL = 80513;
+  const DEFAULT_AN_TOTAL = 80042;
   let busy = false;
   let runningProcs = [];
   let selectedLang = 'en'; // backend base lang
@@ -1925,7 +1925,7 @@
     btnPatchCustom: (code) => `Özel Paketi Kur (${code})`,
     btnPatchBlocked: 'Önce Oyunu Kapatın',
     lblCustomRow: 'Dil Paketi',
-    lblCustomSubDefault: 'Gömülü Türkçe paket (80.139 kayıt · r3386147) — isterseniz harici .json yükleyebilirsiniz',
+    lblCustomSubDefault: 'Gömülü Türkçe paket (80.155 kayıt · r3421686) — isterseniz harici .json yükleyebilirsiniz',
     lblCustomSubLoaded: (p) => `${p.name} (${p.code}) · Taban: ${p.base.toUpperCase()} · ${fmt(p.total_count)} kayıt (${p.file_name})`,
     customBuiltIn: 'Gömülü TR',
     btnTemplate: 'Şablon',
@@ -2241,7 +2241,7 @@
     lblVerRow.textContent = tr.lblVerRow;
 
     if (!clientVersion) {
-      lblVerSub.textContent = tr.lblVerSubSynced('v1.0.2 (r3386147)');
+      lblVerSub.textContent = tr.lblVerSubSynced('v1.0.2 (r3421686)');
       pkgDet.textContent = '—';
       pkgSt.className = 'pkg-state original';
       pkgSt.innerHTML = `<span class="pkg-dot"></span>—`;

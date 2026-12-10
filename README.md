@@ -3,8 +3,8 @@
 Azur Promilia (JP, PC) için kişisel kullanım amaçlı Türkçe yama aracı.
 
 - Temel: [Ruza-Lang](https://github.com/notnedar/ruza-lang) (MIT lisansı, telif: Ruza-Lang Contributors). Orijinal lisans `LICENSE` dosyasında korunmuştur.
-- Türkçe çeviri paketi (`resources/tr_pack.json.gz`): `76.181` VStringPool + `710` hash tabanlı yeni `r3330236`/`r3386147` (`vstring_jp`) + `3.135` Static UI + `113` başlangıç/güncelleyici (`builtin`) — toplam **`80.139` Türkçe kayıt** (%100 Türkçe, İngilizce/Japonca eksik metin yok).
-- Bu çatalda yapılan değişiklikler: Tamamen Türkçe PC arayüzü; Türkçe paket exe'ye gömülü ve varsayılan; otomatik güncelleme kapalı; `r3386147` desteği, hash tabanlı `vstring_jp` desteği ve Static UI için Optimal LZ4 DP sıkıştırma yedeği eklendi; derleme `.github/workflows/build.yml` ile GitHub Actions üzerinde.
+- Türkçe çeviri paketi (`resources/tr_pack.json.gz`): `76.181` VStringPool + `726` hash tabanlı yeni `r3330236`/`r3386147`/`r3421686` (`vstring_jp`) + `3.135` Static UI + `113` başlangıç/güncelleyici (`builtin`) — toplam **`80.155` Türkçe kayıt** (%100 Türkçe, İngilizce/Japonca eksik metin yok).
+- Bu çatalda yapılan değişiklikler: Tamamen Türkçe PC arayüzü; Türkçe paket exe'ye gömülü ve varsayılan; otomatik güncelleme kapalı; `r3421686` desteği, hash tabanlı `vstring_jp` desteği ve Static UI için Optimal LZ4 DP sıkıştırma yedeği eklendi; derleme `.github/workflows/build.yml` ile GitHub Actions üzerinde.
 - Upstream değişikliklerini almak için: `git fetch upstream && git merge upstream/main`
 
 Oyun ve launcher kapalıyken kullanın. Online bir oyunda dosya değiştirmek hesap riski taşır.

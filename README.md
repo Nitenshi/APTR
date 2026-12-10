@@ -1,202 +1,87 @@
-# azur-promilia-tr
+# APTR — Azur Promilia (JP · PC) Türkçe Yama
 
-Azur Promilia (JP, PC) için kişisel kullanım amaçlı Türkçe yama aracı.
+[![Windows Build](https://github.com/Nitenshi/APTR/actions/workflows/build.yml/badge.svg)](https://github.com/Nitenshi/APTR/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Nitenshi/APTR?label=Release)](https://github.com/Nitenshi/APTR/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-- Temel: [Ruza-Lang](https://github.com/notnedar/ruza-lang) (MIT lisansı, telif: Ruza-Lang Contributors). Orijinal lisans `LICENSE` dosyasında korunmuştur.
-- Türkçe çeviri paketi (`resources/tr_pack.json.gz`): `76.181` VStringPool + `726` hash tabanlı yeni `r3330236`/`r3386147`/`r3421686` (`vstring_jp`) + `3.135` Static UI + `113` başlangıç/güncelleyici (`builtin`) — toplam **`80.155` Türkçe kayıt** (%100 Türkçe, İngilizce/Japonca eksik metin yok).
-- Bu çatalda yapılan değişiklikler: Tamamen Türkçe PC arayüzü; Türkçe paket exe'ye gömülü ve varsayılan; otomatik güncelleme kapalı; `r3421686` desteği, hash tabanlı `vstring_jp` desteği ve Static UI için Optimal LZ4 DP sıkıştırma yedeği eklendi; derleme `.github/workflows/build.yml` ile GitHub Actions üzerinde.
-- Upstream değişikliklerini almak için: `git fetch upstream && git merge upstream/main`
-
-Oyun ve launcher kapalıyken kullanın. Online bir oyunda dosya değiştirmek hesap riski taşır.
+Azur Promilia Japonya (JP · PC) istemcisi için gömülü Türkçe dil paketi içeren, tek tıkla kurulup geri alınabilen Türkçe yama aracı.
 
 ---
 
-# Ruza-Lang (`v0.9.6`)
+## ⚠️ ÇOK ÖNEMLİ UYARI — BAN (YASAKLANMA) RİSKİ
 
-🌐 **Language:** **English** | [Bahasa Indonesia (`README_ID.md`)](README_ID.md)
-
-[![Build & Release](https://github.com/notnedar/ruza-lang/actions/workflows/release.yml/badge.svg)](https://github.com/notnedar/ruza-lang/actions/workflows/release.yml) [![Security Checks](https://github.com/notnedar/ruza-lang/actions/workflows/security.yml/badge.svg)](https://github.com/notnedar/ruza-lang/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/notnedar/ruza-lang/badge)](https://scorecard.dev/viewer/?uri=github.com/notnedar/ruza-lang)
-
-> [!IMPORTANT]
-> **Tested & Working In-Game (PC & Android) · Vibe-Coded Educational Project**
-> - Confirmed **tested and working in-game** on both PC and Android clients (standalone APK & PC/ADB).
-> - This is a **vibe-coded educational project** — future client updates or hotfixes may still cause quirks or breaking changes. Always keep automatic backups (`_ENPatchBackup\` / local APK backups) and use at your own risk.
-> - **About the OpenSSF Scorecard badge:** All core security checks (`SAST/CodeQL`, `Token-Permissions`, `Pinned-Dependencies`, `Dangerous-Workflow`, `Dependency-Update-Tool`, `Security-Policy`, `License`) score **10/10** — the aggregate score is lowered mainly by new solo-repo criteria (repo age < 90 days, single contributor, direct commits, and non-Windows transitive warnings). Click the badge or see [`SECURITY.md`](SECURITY.md) for full details.
-
-An educational localization & asset-repacking suite demonstrating exact-size string patching (**English**, **Bahasa Indonesia**, and **Bring Your Own Custom Language Packs**) for **Windows PC** and **Android** (both a **standalone zero-PC Android APK** and **PC-to-Android ADB**), SHA-256 verification, and safe one-click rollback.
-
-> **Pre-built official binaries:** download **`RuzaLangPatcher.exe`** (Windows PC) or **`RuzaLangPatcher.apk`** (Standalone Android — 100% no PC, no root!) from [Releases](https://github.com/notnedar/ruza-lang/releases).
+> [!CAUTION]
+> **LÜTFEN KULLANMADAN ÖNCE DİKKATLE OKUYUN!**
+>
+> - **Azur Promilia çevrimiçi (online) ve anti-cheat (ACE) korumalı bir oyundur.**
+> - Oyun dosyaları üzerinde değişiklik yapmak (Türkçe yama kurmak dahil) yayıncının Hizmet Şartlarına (ToS) aykırıdır ve **hesabınızın geçici veya kalıcı olarak yasaklanmasına (BAN)** sebep olabilir.
+> - Bu proje yalnızca kişisel/eğitim amaçlı paylaşılmıştır; güvenli olduğu, tespit edilmeyeceği veya sorun çıkmayacağı konusunda **hiçbir garanti verilmez**.
+> - **Kullanım %100 kendi sorumluluğunuzdadır.** Ban riskini göze almıyorsanız lütfen bu aracı indirmeyin ve kullanmayın; global sürümü bekleyin.
 
 ---
 
-## What's New in `v0.9.6`
+## İndirme ve Kurulum (3 Adım)
 
-- **Major `EN` & `ID` Terminology Standardization (`1,200+` Strings Cleaned):**
-  - **Character Tabs & Core Progression (`EN` & `ID`):** Unified **`Star Blessing`** (replacing `Starblessing`, `Astral Blessing`, `Star Celebration`, `Star Benediction`, `Star-Zhu`, `Perayaan Bintang`, and misattributed `Starborn`/`Star Resonance` entries), **`Equipment`** (changing noun tab `Equip` → `Equipment` while preserving action verb `Equip`, and unifying all `Gear`/`Perlengkapan`/`Peralatan` noun entries + `Equipment Sync`), and **`Attunement`** (unifying `Tuning`, `Resonance`, `Penyelarasan`, `Penyetelan`, and fixing an Arabic typo + dropped unlock lines).
-  - **Mounts vs. Vehicles Split (`EN` & `ID`):** Fixed the duplicate `Mounts | Mounts` wheel tabs by cleanly separating living Kibo **`Mounts`** (`Tunggangan`) from hoverboards/rides **`Vehicles`** (`Kendaraan`) across tabs, wheels, tooltips, and prompts.
-  - **Farm Professions & Untranslated `元素` Fix (`EN` & `ID`):** Unified **`Profession`** (`Profesi`) and all 9 farm professions (**`Kindling`**, **`Crafting`**, **`Logging`**, **`Elemental`**, **`Farming`**, **`Watering`**, **`Mining`**, **`Caretaking`**, **`Forging`**), and added the missing interned **`元素`** (`Elemental` / `Elemen`) string via a new **VStringPool Slack Allocator** (raising universal coverage to **`76,181` VStringPool strings** / **`79,787` PC** / **`79,316` Android**).
-- **Hotfix `r3283940` Sync & Delta-Update Backup Safeguard (`PC`):** Synced expected resource revision to **`r3283940`** (`l6id5lhgpsnucovamff5a.r`) and added automatic recovery of the genuine original JP `Static UI` sub-bundle when the client's delta updater carries over a previously patched sub-bundle into a new container — keeping **Rollback JP** 100% intact across hotfixes.
-- **Dedicated Android `Shizuku` Menu & Live Status (`v0.9.5` · `RuzaLangPatcher.apk`):** Added a direct **`Shizuku`** tab in the Android navigation bar with a live status dot (Green = Connected, Amber = Needs Permission / Blocked, Red = Stopped / Not Installed), 1-tap **Open Shizuku** & **Authorize** controls, a built-in FAQ explaining Shizuku is only needed while patching, and automatic live status refresh when switching back from the Shizuku app.
-- **Compact Font `?` Info Tooltip & Security CI Suite (`v0.9.4`):** Added a `?` help icon next to `Compact font (PC Only)` with a plain-language tooltip (`EN` & `ID`), plus **GitHub CodeQL**, **Dependabot**, **OpenSSF Scorecard**, automated **ClamAV** release scans, direct **VirusTotal** links, [`SECURITY.md`](SECURITY.md), and `node tools/verify-resources.mjs`.
-- **Raw `<size=...%>` Tag Hotfix (`EN` & `ID` · `v0.9.3`):** Removed all `167` injected percentage `<size=NN%>` tags across `Static UI` and `VStringPool` (`EN` & `ID`) that rendered literally on non-RichText controls (such as the Gacha `10x Observe` / `10x Observasi` buttons), and fixed a duplicated Indonesian label (`Pemeliharaan`).
-- **Optional Compact PC UI Font (`Compact font (PC Only)` · `v0.9.2`):** Toggleable checkbox directly above **Install Patch** on Home. Swaps Latin UI glyphs across all active PC font packages to **Barlow Semi Condensed** (~15% narrower for tighter English/Indonesian UI fit) while keeping all original CJK glyphs intact (zero `□□□` missing boxes), exact `0 B` file size delta, automatic original backups, and automatic restore when unchecked or on **Rollback JP**.
-- **Loading Screen Tip Wrapping (`EN` & `ID` · `v0.9.2`):** Wrapped all long loading-screen tips onto 2 balanced lines so text no longer overflows off-screen horizontally, and aligned official terms (`Astral Insight`, `Star Journey Record`).
-- **Gacha UI Fit Fixes & Android HyperOS Shizuku Improvements (`v0.9.1`):** Fixed truncated Gacha buttons (`1x Observe`, `10x Observe`, `Exchange`, `Details` in `EN` & `ID`), added `2s` Shizuku `UserService` polling + HyperOS/ColorOS guidance, and published [`README_ID.md`](README_ID.md).
-- **Hotfix-Proof Universal Engine & Full `r3273853` / `r3273851` Support (`v0.9.0`):**
-  - **Dynamic Bundle Auto-Discovery:** Automatically locates the active `VStringPool` (`raw_base_package`) and `Static UI KeyConfig` (`default_package`, via constant Unity CAB signature) `.r` files on both PC and Android (Shizuku, SAF, Direct, and ADB) — zero hardcoded `.r` filenames or sub-bundle byte offsets!
-  - **Universal Content-Hash Matching (`RZV2`):** Matches all **`76,180`** `VStringPool` strings by `FNV-1a64` content hash + byte length with dynamic contiguous span repacking across builds (`r3219596`, `r3219598`, `r3273851`, `r3273853`, and future resource hotfixes!) — removing the legacy platform remap table completely.
-  - **Smart Hotfix Version Sync:** Automatically syncs compatible resource hotfixes (eliminating false `Client Version Mismatch` popups on `r3273851` / `r3273853` and future minor hotfixes) while preserving per-bundle state tracking (`_ruza_state.json`) and `<bundle>.original` backups.
-- **Full `r3273853` / `r3273851` Hotfix Localization (`+2,125` New Strings in `EN` & `ID`):**
-  - Translated all **`2,125`** new strings introduced in the latest hotfix into both **English (`EN`)** and **Bahasa Indonesia (`ID`)**, raising total coverage to **`79,786` strings on PC** and **`79,315` strings on Android (`99.4%`)**.
-  - Tightened `Static UI KeyConfig` Indonesian labels to fit cleanly inside the tighter `r3273853` LZ4HC exact-size budget with verified free slack on both `EN` and `ID`.
-- **Previous Highlights (`v0.8.1` & `v0.8.0`):**
-  - **Live Process-Guard Button Locking (`v0.8.1`):** Automatically disables **Install Patch**, **Translate News**, and **Rollback JP** (showing `Close Game First` / `Tutup Game Dulu`) while the target game or launcher is running on PC, Android ADB, and Standalone APK.
-  - **Bring Your Own Language Pack (`BYOL` · `v0.8.0`):** Load any custom `.json` language pack directly inside **Files → Custom Language Pack → Load JSON** (with `Custom OK` state tracking, base inheritance `en`/`id`/`jp`, flat dictionary drop-ins, and [`CONTRIBUTING.md`](CONTRIBUTING.md) + `node tools/validate-pack.mjs`).
-  - **Combat Timing Terminology & Official Glossary (`v0.8.0` / `v0.7.1`):** Natural action-RPG timing terms (`Perfect Guard`, `Perfect Parry`, `Perfect Dodge`, `Parry Window / Celah Parry`), `3,362` official global terms, and `100%` non-root standalone Android APK.
+1. **[Releases](https://github.com/Nitenshi/APTR/releases/latest)** sayfasından güncel **`AzurPromiliaTR.exe`** dosyasını indirin.
+2. **Azur Promilia oyununu ve Yostar başlatıcısını (launcher) tamamen kapatın** (arka planda sistem tepsisinde açık kalmadığından emin olun).
+3. `AzurPromiliaTR.exe` dosyasını çalıştırın, oyun klasörünün (`...\YostarGames\AZUPRO_JP`) otomatik algılandığını doğrulayın ve **Türkçe Yamayı Kur** butonuna tıklayın.
+
+> [!TIP]
+> Menü ve butonlarda daha dar ve taşmayan metinler için kurulum butonunun hemen üstündeki **Kompakt yazı tipi (Barlow)** seçeneğini işaretleyip **Türkçe Yamayı Kur** diyebilirsiniz. İstediğiniz zaman kapatıp tekrar kurarak varsayılan yazı tipine dönebilirsiniz.
 
 ---
 
-## Preview & Usage Demo
+## Güncel Durum ve Kapsam
 
-### Standalone Android APK (`RuzaLangPatcher.apk`)
-
-| Portrait Phone (Home) | Portrait Phone (Files & Sync) |
-| :---: | :---: |
-| ![Android APK Home](docs/screenshot-apk-home.png) | ![Android APK Files](docs/screenshot-apk-files.png) |
-
-### Desktop Live Usage Walkthrough (`EN` ↔ `ID` + Rewrite Progress)
-
-![Ruza-Lang Usage Demo](docs/usage.webp)
-
-### Desktop Interface Screenshots
-
-| English (`EN`) | Bahasa Indonesia (`ID`) |
-| :---: | :---: |
-| ![English UI](docs/screenshot-en.png) | ![Indonesian UI](docs/screenshot-id.png) |
-
-![Android ADB Tab](docs/screenshot-android.png)
-
-### In-Game Samples (`EN`) — Original Font vs. Compact Font (PC Only)
-
-| Original Font (Default) | Compact Font (`Barlow Semi Condensed` · PC Only) |
-| :---: | :---: |
-| ![Character Screen — Original Font](docs/sample-ingame-character.jpg) | ![Character Screen — Compact Font](docs/sample-ingame-character-barlow.jpg) |
-| ![Settings Menu — Original Font](docs/sample-ingame-en.jpg) | ![Settings Menu — Compact Font](docs/sample-ingame-settings-barlow.jpg) |
-| ![Star Journey Record — Original Font](docs/sample-ingame-journey.jpg) | ![Star Journey Record — Compact Font](docs/sample-ingame-journey-barlow.jpg) |
+| Özellik | Değer |
+|---|---|
+| Desteklenen İstemci | **v1.0.2** (JP · PC) |
+| Desteklenen Kaynak Revizyonu | **`r3421686`** |
+| Türkçe Paket (`resources/tr_pack.json.gz`) | **`80.155` Türkçe kayıt** (`76.181` VStringPool + `726` hash tabanlı `vstring_jp` + `3.135` Static UI + `113` Başlangıç/Güncelleyici) |
+| Toplam Yamalanan Dize | **`80.513`** |
+| Kalan İngilizce Fallback / Japonca Kana | **`0`** / **`0`** |
 
 ---
 
-## Features / Fitur
+## Özellikler
 
-- **Bilingual Switch (`EN` / `ID`):** Toggle between **English** and **Bahasa Indonesia** directly inside the GUI (Windows & Android) — switches both the app interface and the target localization pack.
-- **PC 4-Store Localization Pipeline (`79,787` strings):**
-  - `VStringPool` — `76,181` strings (dialogue, quests, skills, items, settings — hotfix-proof content-hash matched)
-  - `Static UI KeyConfig` — `3,135` strings (prefab labels, buttons, headers, notices — dynamically discovered)
-  - `StaticPackage CSV` — `113` strings (startup & updater messages)
-  - `resources.assets` — `358` strings (fallback startup & SDK UI)
-- **Android 2-Bundle Pipeline (`79,316` strings · `99.4%` coverage):** `VStringPool` (`76,181`) + `Static UI KeyConfig` (`3,135`) + Android Cached News (`EN` / `ID`) — zero root, zero APK re-signing, and automatic hotfix sync.
-- **Dedicated Translate News (`EN` / `ID`) Button:** Translates cached in-game announcement HTML pages (`16` pages in `HTTPCache` + `Library v3`) with automatic backup restore on Rollback.
-- **Process Guard:** Checks whether target client/launcher processes are running (PC & Android) and blocks patching, news translation, or rollback until closed.
-- **One-Click Rollback:** Saves verified original backups automatically before patching and restores exact original SHA-256 hashes anytime.
-- **Exact-Size Asset Repacking:** Preserves identical file byte sizes across all targets using exact-size LZ4HC tuning and round-trip integrity checks.
+- **Tek Tıkla Kurulum ve Geri Alma:** Kurulum öncesinde orijinal dosyalar oyun klasöründeki `_ENPatchBackup\` dizinine otomatik yedeklenir. **Orijinal JP'ye Dön** butonu tüm dosyaları birebir orijinal haline geri yükler.
+- **Birebir Bayt Boyutu & SHA-256 Doğrulama:** Tüm yamalı paketler oyun dosyalarının beklenen bayt boyutunu korur ve yazma sonrası SHA-256 doğrulamasından geçer.
+- **Süreç Kilidi:** Oyun veya Yostar launcher çalışırken yanlışlıkla dosya bozulmasını önlemek için yama işlemini otomatik olarak engeller.
+- **Tamamen Çevrimdışı Çalışma:** `AzurPromiliaTR.exe` hiçbir sunucuya bağlanmaz, ağ isteği yapmaz ve otomatik güncelleme kontrolü çalıştırmaz. Tüm kaynaklar [GitHub Actions](https://github.com/Nitenshi/APTR/actions) üzerinden herkese açık olarak derlenir.
+- **Optimal LZ4 DP Sıkıştırma:** Sıkışık `Static UI` paketlerinde bütçe aşımını önlemek için dinamik programlama tabanlı optimal LZ4 sıkıştırıcı içerir.
 
 ---
 
-## Usage / Cara Pakai
+## Oyun Güncellendiğinde Ne Yapmalı?
 
-### Option A — Standalone Android Phone (No Laptop, No Root!)
-1. Finish downloading the in-game additional data on Android, then **completely close (Force Stop) the game**.
-2. Download and install **`RuzaLangPatcher.apk`** from [Releases](https://github.com/notnedar/ruza-lang/releases).
-3. **Grant `Android/data` access (Android 11–17, zero PC, zero root):**
-   - **Recommended — Shizuku via Wireless Debugging:**
-     1. Install official **[Shizuku](https://shizuku.rikka.app/download/)** (Google Play or GitHub).
-     2. Enable **Developer Options → Wireless Debugging** on your phone.
-     3. Open Shizuku → tap **Pairing** → enter the 6-digit code in the notification → tap **Start**.
-     4. Open **Ruza-Lang** → tap **Setup Access** → tap **Authorize Shizuku** → choose **Allow all the time**.
-   - **Alternative — Folder Picker (SAF) / Direct Storage:** Works directly on Android 8–12 or compatible emulators without Shizuku (100% non-root). *(Note: Android 13–17 blocks SAF from accessing `Android/data`, so use Shizuku or Option C below.)*
-   - **Xiaomi / POCO / Redmi (HyperOS) & OPPO / Realme Shizuku Tip:** If Shizuku is running but Ruza-Lang still shows *Authorize Storage Access First*:
-     - **Xiaomi / POCO (HyperOS):** Enable **USB debugging (Security settings)** in Developer Options, set **Battery → No restrictions** + **Autostart ON** for both **Shizuku** and **Ruza-Lang**, and lock Shizuku in Recent Apps.
-     - **OPPO / OnePlus / Realme:** Enable **Disable permission monitoring** near the bottom of Developer Options.
-4. Choose **`EN`** (English) or **`ID`** (Bahasa Indonesia) in the top bar (or left rail on tablets/landscape).
-5. Tap **Install Patch (`EN` / `ID`)** — takes ~3 seconds with automatic local backups and full SHA-256 verification.
-6. Tap **Rollback JP** anytime to restore original files (including cached News if backed up).
-
-### Option B — Windows PC Client
-1. Make sure the target client and launcher are completely closed.
-2. Download and run **`RuzaLangPatcher.exe`** from [Releases](https://github.com/notnedar/ruza-lang/releases).
-3. Check the auto-detected target folder in the bottom dock (or click the path / open **Files** to browse manually).
-4. Choose **`EN`** or **`ID`** at the bottom of the left rail and click **Install Patch**.
-5. *(Optional)* After opening the in-game News/Announcements screen once, close the client and click **Translate News (`EN` / `ID`)**.
-6. Click **Rollback JP** anytime to restore original files.
-
-### Option C — Patch Android from Windows PC (ADB: USB / Wi-Fi / Emulator)
-Works on any real Android phone (USB or Android 11+ Wireless Debugging) or Windows Android emulator (BlueStacks, LDPlayer, MuMu, MEmu, Nox):
-1. Finish downloading in-game data and **completely close the game** on Android.
-2. Enable **USB Debugging** (or **Wireless Debugging** / Emulator ADB setting) and connect to your PC.
-3. Open `RuzaLangPatcher.exe`, switch the bottom dock toggle to **Android** (or click **ADB Guide `?`** for step-by-step setup & Wireless `IP:Port` connect), choose **`EN`** or **`ID`**, and click **Install Patch**.
-
-### Option D — Bring Your Own Language Pack (BYOL) & Language Contributions
-Want to play in another language (Spanish, Portuguese, French, Vietnamese, Thai, Russian, etc.), tweak wording yourself, or help improve `EN` / `ID`?
-- **Tell Your AI Agent / Gemini / ChatGPT to Do It:** We live in the present age where LLMs are actually good at this — **use it.** Don't suffer hand-translating 77,000 lines in Notepad like it's 2009; just point your coding agent, **Gemini**, or **ChatGPT** at this repo (`https://github.com/notnedar/ruza-lang`), use the copy-paste prompt in **[`CONTRIBUTING.md`](CONTRIBUTING.md)**, and let it generate & validate your `.json` pack with `node tools/validate-pack.mjs`.
-- **Load in 1 Click (PC & Android):** Open **Files → Custom Language Pack → Load JSON** on **Windows PC** or **Android APK**, then click **Install Patch (`<CODE>`)**! One `.json` pack works across both PC and Android automatically (set `"base": "en"`, `"id"`, or `"jp"` for untranslated keys).
-- **Contribute Back:** Open a Pull Request with your `EN`/`ID` fixes or community language pack — see **[`CONTRIBUTING.md`](CONTRIBUTING.md)** for full details.
+Oyuna yeni bir yama/güncelleme geldiğinde değiştirilen paketler orijinal Japoncaya dönebilir (arayüzde *"Kısmi yama"* veya *"Farklı Sürüm"* uyarısı görünebilir):
+1. Önce mevcut `AzurPromiliaTR.exe` ile tekrar **Türkçe Yamayı Kur** yapmayı deneyebilirsiniz (hash eşleştirme motoru değişmeyen dizeleri korur).
+2. Yeni eklenen metinler Japonca görünüyorsa veya uyumsuzluk oluştuysa **[Releases](https://github.com/Nitenshi/APTR/releases)** sayfasından yeni sürümü bekleyin.
+3. Yama sonrası oyunda sorun yaşarsanız **Orijinal JP'ye Dön** butonunu kullanın veya Yostar launcher üzerinden dosya onarımı yapın.
 
 ---
 
-## Repository Layout
+## SHA-256 Doğrulama ve Kaynak Koddan Derleme
 
-- `src/` — Standalone Windows desktop launcher & frameless WebView2 UI (`src/ui/index.html`, `src/ui/hero.webp`)
-- `android/` — Standalone universal Android APK project (Kotlin + Shizuku AIDL + responsive WebView UI)
-- `resources/` — Shared compressed bilingual localization payloads (`EN` + `ID`, used by both PC and Android builds)
-- `patches/` — Human-readable JSON translation dictionaries (`EN` + `ID`)
-- `tools/` — Node.js scripts for payload packing and asset repacking research
-
----
-
-## Security, Build Transparency & Verification
-
-Official release binaries (`RuzaLangPatcher.exe` and `RuzaLangPatcher.apk`) are compiled directly on **GitHub Actions** (`windows-latest` & `ubuntu-latest`) from this public source tree via [`.github/workflows/release.yml`](.github/workflows/release.yml), scanned with **ClamAV**, published with `SHA256SUMS.txt` + **VirusTotal** links, and signed with **GitHub Artifact Build Provenance Attestation**.
-
-- **100% Offline Patching & Zero Telemetry:** The only network call is an optional GitHub Releases update check restricted to a hardcoded HTTPS allowlist (`github.com` / `api.github.com` / `objects.githubusercontent.com` / `release-assets.githubusercontent.com`).
-- **No Admin/UAC, No Root, No Injection:** Does not require Administrator privileges or root, installs no drivers/services, and never injects DLLs or modifies process memory.
-- **Automated Continuous Security CI:** Protected by **GitHub CodeQL**, **Dependabot**, **dependency advisory audits**, **OpenSSF Scorecard**, and automated payload verification ([`.github/workflows/security.yml`](.github/workflows/security.yml)). See [`SECURITY.md`](SECURITY.md) for the full breakdown (including Android permissions and SmartScreen details).
-
-Verify official binaries and embedded payloads locally:
-
-```bash
-# 1. Verify cryptographic GitHub Actions build provenance
-gh attestation verify RuzaLangPatcher.exe --owner notnedar
-gh attestation verify RuzaLangPatcher.apk --owner notnedar
-
-# 2. Audit all compressed payloads in resources/ against open JSON dictionaries & OFL fonts
-node tools/verify-resources.mjs
-```
-
----
-
-## Build from Source
-
-### Windows PC Executable
-Requires Windows 10/11 (x64), MSVC build tools, and Edge WebView2 Runtime:
+İndirdiğiniz `AzurPromiliaTR.exe` dosyasının hash'ini PowerShell'de `Releases` altındaki `SHA256SUMS.txt` ile doğrulayabilirsiniz:
 
 ```powershell
-cargo build --release
+Get-FileHash .\AzurPromiliaTR.exe -Algorithm SHA256
 ```
 
-Output: `target\release\RuzaLangPatcher.exe`
+Kendiniz kaynak koddan derlemek isterseniz (Rust `stable` ve `x86_64-pc-windows-msvc` gerekir):
 
-### Standalone Android APK
-Requires JDK 17 and Android SDK (Platform 36):
-
-```bash
-cd android
-./gradlew testDebugUnitTest assembleRelease
+```powershell
+cargo build --release --locked --target x86_64-pc-windows-msvc
 ```
 
-Output: `android/app/build/outputs/apk/release/app-release.apk`
+Çıktı dosyası `target\x86_64-pc-windows-msvc\release\RuzaLangPatcher.exe` konumunda oluşur.
 
 ---
 
-## Disclaimer
+## Teşekkür, Yasal Uyarı ve Lisans
 
-This repository is strictly an **educational project** created to study binary serialization, compression, and localization tooling. No copyrighted or proprietary assets are distributed here.
+- Bu araç, MIT lisanslı açık kaynak **[Ruza-Lang](https://github.com/notnedar/ruza-lang)** projesi temel alınarak Windows PC Türkçe yaması için özelleştirilmiştir. Orijinal telif ve lisans metni [`LICENSE`](LICENSE) dosyasında korunmuştur.
+- Bu proje **Manjuu** veya **Yostar** ile bağlantılı değildir; resmi bir yerelleştirme değildir.
+- Tüm sorumluluk kullanıcıya aittir (**MIT Lisansı — "OLDUĞU GİBİ" / "AS IS"**, hiçbir garanti verilmez).

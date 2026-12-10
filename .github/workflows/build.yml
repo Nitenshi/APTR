@@ -3,10 +3,11 @@ name: Windows Build
 on:
   push:
     branches: ["main"]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -42,3 +43,32 @@ jobs:
         with:
           name: AzurPromiliaTR-windows
           path: dist/
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $shaLine = (Get-Content "dist/SHA256SUMS.txt" -Raw).Trim()
+          @"
+          > [!CAUTION]
+          > ## ⚠️ BAN (YASAKLANMA) RİSKİ UYARISI
+          > **Azur Promilia çevrimiçi (online) ve anti-cheat korumalı bir oyundur.** Oyun dosyalarını değiştirmek Hizmet Şartlarına (ToS) aykırıdır ve **hesabınızın geçici veya kalıcı olarak yasaklanmasına (BAN)** sebep olabilir. Hiçbir garanti verilmez; bu aracı kullanmak **%100 kendi sorumluluğunuzdadır**.
+
+          ### Uyumluluk & Kapsam
+          - **İstemci Sürümü:** ``v1.0.2`` · **Kaynak Revizyonu:** ``r3421686``
+          - **Türkçe Paket:** ``80.155`` Türkçe kayıt (``76.181`` VStringPool + ``726`` ``vstring_jp`` + ``3.135`` Static UI + ``113`` Başlangıç/Güncelleyici) · Toplam yamalanan dize: ``80.513``
+
+          ### Kurulum
+          1. Aşağıdan ``AzurPromiliaTR.exe`` dosyasını indirin.
+          2. **Oyun ve Yostar başlatıcısı (launcher) tamamen kapalıyken** programı çalıştırın.
+          3. **Türkçe Yamayı Kur** butonuna tıklayın (orijinal dosyalar ``_ENPatchBackup\`` klasörüne otomatik yedeklenir).
+
+          ### SHA-256 Doğrulaması
+          ``````text
+          $shaLine
+          ``````
+          "@ | Set-Content -Encoding utf8 "dist/RELEASE_NOTES.md"
+          gh release create $tag "dist/AzurPromiliaTR.exe" "dist/SHA256SUMS.txt" --title "APTR $tag — Azur Promilia Türkçe Yama (r3421686)" --notes-file "dist/RELEASE_NOTES.md"
